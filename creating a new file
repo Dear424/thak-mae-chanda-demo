@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ร้านถักแม่จันทร์ดา | Thak Mae Chanda - Handmade Crochet Frog Bags</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Prompt', sans-serif; background-color: #FAF7F2; color: #2D312E; }
+    .frog-shadow { box-shadow: 0 10px 25px -5px rgba(74, 107, 83, 0.12); }
+  </style>
+</head>
+<body class="pb-24">
+
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-40 bg-[#FAF7F2]/90 backdrop-blur-md border-b border-[#E6DFD3]">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <!-- แทนที่ src ด้านล่างด้วยรูปโปรไฟล์ร้านจริงได้เลย -->
+        <img id="shop-logo" src="https://placehold.co/100x100/4A6B53/FFFFFF?text=🐸" alt="Logo" class="w-10 h-10 rounded-full object-cover border-2 border-[#4A6B53]" />
+        <div>
+          <h1 class="font-bold text-base sm:text-lg text-[#2D4735] leading-tight" data-th="ร้านถักแม่จันทร์ดา" data-en="Thak Mae Chanda">ร้านถักแม่จันทร์ดา</h1>
+          <p class="text-xs text-[#6B7A70]">@thak_mae_chanda • Handmade 100%</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="#queue-section" class="hidden sm:inline-block text-sm font-medium text-[#4A6B53] hover:underline px-2" data-th="เช็กคิวงานถัก" data-en="Track Queue">เช็กคิวงานถัก</a>
+        <button onclick="toggleLang()" id="lang-btn" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#E8EFEA] text-[#2D4735] border border-[#C5D6CA] hover:bg-[#DCE7DF] transition">
+          🌐 EN / ไทย
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Banner สถานะร้าน (อัปเดตอัตโนมัติตามหลังบ้าน) -->
+  <div id="status-banner" class="bg-[#2D4735] text-white text-center py-2.5 px-4 text-xs sm:text-sm font-medium">
+    <!-- เติมข้อความด้วย JS -->
+  </div>
+
+  <!-- Hero Section -->
+  <header class="max-w-5xl mx-auto px-4 pt-8 pb-6">
+    <div class="bg-white rounded-3xl p-6 sm:p-10 frog-shadow border border-[#EFE9DE] grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full bg-[#FEF3C7] text-[#92400E] text-xs font-semibold mb-3" data-th="✨ งานฝีมือถักมือทีละใบ ส่งตรงถึง USA & ทั่วโลก" data-en="✨ 100% Handcrafted Crochet • Shipped Worldwide">
+          ✨ งานฝีมือถักมือทีละใบ ส่งตรงถึง USA & ทั่วโลก
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-bold text-[#1F3326] leading-snug mb-3" data-th="กระเป๋าน้องกบถักมือ เลือกแต่งชุดได้ตามใจคุณ" data-en="Custom Hand-Crocheted Frog Bags & Outfits">
+          กระเป๋าน้องกบถักมือ เลือกแต่งชุดได้ตามใจคุณ
+        </h2>
+        <p class="text-sm sm:text-base text-[#5C6960] mb-6 leading-relaxed" data-th="น้องกบเอกลักษณ์เฉพาะตัวจากฝีมือคุณยาย เลือกจับคู่ชุดบิกินี่ เอี๊ยม กระโปรงหมอลำ หรือชุดเจ้าหญิง เช็กสต็อกพร้อมส่งและติดตามคิวงานถักได้ทันที" data-en="Unique handmade frog bags crafted with love. Mix & match outfits from bikinis to princess dresses. Check ready-to-ship stock or track your custom queue.">
+          น้องกบเอกลักษณ์เฉพาะตัวจากฝีมือคุณยาย เลือกจับคู่ชุดบิกินี่ เอี๊ยม กระโปรงหมอลำ หรือชุดเจ้าหญิง เช็กสต็อกพร้อมส่งและติดตามคิวงานถักได้ทันที
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#customizer" class="px-5 py-3 rounded-xl bg-[#4A6B53] text-white text-sm font-semibold hover:bg-[#3A5641] transition shadow-sm" data-th="เลือกชุดให้น้องกบ 🐸" data-en="Customize Your Frog 🐸">
+            เลือกชุดให้น้องกบ 🐸
+          </a>
+          <a href="#queue-section" class="px-5 py-3 rounded-xl bg-[#F3EFE6] text-[#2D4735] text-sm font-semibold hover:bg-[#E7E0D2] transition" data-th="เช็กสถานะคิวงาน" data-en="Track My Order">
+            เช็กสถานะคิวงาน
+          </a>
+        </div>
+      </div>
+
+      <!-- โชว์รูปสินค้า + รีวิว USA -->
+      <div class="grid grid-cols-2 gap-3">
+        <!-- แทนที่ src ด้านล่างด้วยรูปกระเป๋ากบจริงได้เลย -->
+        <img src="https://placehold.co/400x450/D8E6DC/2D4735?text=รูปน้องกบ+ชุดเอี๊ยม" alt="Frog Bag 1" class="rounded-2xl w-full h-48 sm:h-56 object-cover border border-[#E6DFD3]" />
+        <img src="https://placehold.co/400x450/F5E6D3/7C4A21?text=รีวิวลูกค้า+USA+🇺🇸" alt="USA Review" class="rounded-2xl w-full h-48 sm:h-56 object-cover border border-[#E6DFD3] mt-4" />
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content: Frog Outfit Customizer -->
+  <main id="customizer" class="max-w-5xl mx-auto px-4 py-6">
+    <div class="flex items-center justify-between mb-4">
+      <div>
+        <h3 class="text-xl sm:text-2xl font-bold text-[#1F3326]" data-th="1. เลือกตัวน้องกบ & ชุดแต่งตัว" data-en="1. Choose Frog & Outfit">1. เลือกตัวน้องกบ & ชุดแต่งตัว</h3>
+        <p class="text-xs sm:text-sm text-[#6B7A70]" data-th="อัปเดตสถานะพร้อมส่งแบบ Real-time ไม่ต้องทักถามซ้ำ" data-en="Real-time ready-to-ship availability">อัปเดตสถานะพร้อมส่งแบบ Real-time ไม่ต้องทักถามซ้ำ</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- ซ้าย: ตัวเลือกชุด -->
+      <div class="lg:col-span-2 space-y-6">
+        <!-- เลือกสีน้องกบ -->
+        <div class="bg-white p-5 rounded-2xl border border-[#EFE9DE]">
+          <label class="block text-sm font-semibold text-[#2D4735] mb-3" data-th="ขั้นตอนที่ 1: เลือกสีตัวน้องกบ" data-en="Step 1: Select Frog Base Color">ขั้นตอนที่ 1: เลือกสีตัวน้องกบ</label>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="frog-base-options">
+            <!-- เติมด้วย JS -->
+          </div>
+        </div>
+
+        <!-- เลือกชุดแต่งตัว -->
+        <div class="bg-white p-5 rounded-2xl border border-[#EFE9DE]">
+          <label class="block text-sm font-semibold text-[#2D4735] mb-3" data-th="ขั้นตอนที่ 2: เลือกชุดแฟชั่นให้น้องกบ" data-en="Step 2: Select Outfit Style">ขั้นตอนที่ 2: เลือกชุดแฟชั่นให้น้องกบ</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="outfit-options">
+            <!-- เติมด้วย JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ขวา: สรุปรายการ & สั่งซื้อ -->
+      <div class="bg-white p-6 rounded-2xl border border-[#EFE9DE] frog-shadow h-fit sticky top-20">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[#6B7A70]" data-th="สรุปน้องกบของคุณ" data-en="Your Selection">สรุปน้องกบของคุณ</span>
+          <span id="summary-badge" class="px-2.5 py-1 rounded-full text-xs font-semibold"></span>
+        </div>
+
+        <div class="bg-[#FAF7F2] rounded-xl p-4 mb-4 text-center border border-[#EFE9DE]">
+          <div class="text-4xl mb-2" id="summary-emoji">🐸👗</div>
+          <h4 class="font-bold text-base text-[#1F3326]" id="summary-title">-</h4>
+          <p class="text-xs text-[#6B7A70] mt-1" id="summary-desc">-</p>
+        </div>
+
+        <div class="space-y-2 text-sm border-t border-b border-[#EFE9DE] py-3 mb-4">
+          <div class="flex justify-between">
+            <span class="text-[#6B7A70]" data-th="ราคาประเมิน:" data-en="Estimated Price:">ราคาประเมิน:</span>
+            <span class="font-bold text-lg text-[#2D4735]" id="summary-price">฿0</span>
+          </div>
+          <div class="flex justify-between text-xs text-[#6B7A70]">
+            <span data-th="การจัดส่ง:" data-en="Shipping:">การจัดส่ง:</span>
+            <span data-th="ไทย (Flash/EMS) • ต่างประเทศ (DHL/EMS)" data-en="Thailand & Worldwide Shipping">ไทย (Flash/EMS) • ต่างประเทศ (DHL/EMS)</span>
+          </div>
+        </div>
+
+        <button onclick="openOrderModal()" id="order-btn" class="w-full py-3.5 rounded-xl bg-[#4A6B53] text-white font-semibold text-sm hover:bg-[#3A5641] transition shadow-sm">
+          ดำเนินการสั่งซื้อ / จองคิว
+        </button>
+        <p class="text-[11px] text-center text-[#8A968E] mt-2.5" data-th="รองรับ PromptPay, บัตรเครดิต และ PayPal สำหรับลูกค้าต่างประเทศ" data-en="Supports PromptPay, Credit Cards & PayPal">
+          รองรับ PromptPay, บัตรเครดิต และ PayPal สำหรับลูกค้าต่างประเทศ
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Queue Tracker Section -->
+  <section id="queue-section" class="max-w-5xl mx-auto px-4 py-6">
+    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-[#EFE9DE] frog-shadow">
+      <div class="max-w-xl mx-auto text-center">
+        <span class="inline-block px-3 py-1 rounded-full bg-[#E8EFEA] text-[#2D4735] text-xs font-semibold mb-2" data-th="ลดการรอตอบแชทแอดมิน" data-en="Self-Service Queue Status">
+          ลดการรอตอบแชทแอดมิน
+        </span>
+        <h3 class="text-xl sm:text-2xl font-bold text-[#1F3326] mb-2" data-th="เช็กสถานะคิวงานถักของคุณ" data-en="Track Your Crochet Queue">เช็กสถานะคิวงานถักของคุณ</h3>
+        <p class="text-xs sm:text-sm text-[#6B7A70] mb-5" data-th="กรอกรหัสออเดอร์เพื่อดูว่าคุณยายถักถึงขั้นตอนไหนแล้ว (ลองกรอก: FROG-001 หรือ FROG-002)" data-en="Enter your Order ID to see live crafting progress (Try: FROG-001 or FROG-002)">
+          กรอกรหัสออเดอร์เพื่อดูว่าคุณยายถักถึงขั้นตอนไหนแล้ว (ลองกรอก: <b>FROG-001</b> หรือ <b>FROG-002</b>)
+        </p>
+
+        <div class="flex gap-2">
+          <input type="text" id="queue-input" value="FROG-001" placeholder="เช่น FROG-001" class="flex-1 px-4 py-3 rounded-xl border border-[#D5CEC2] bg-[#FAF7F2] text-sm focus:outline-none focus:border-[#4A6B53]" />
+          <button onclick="checkQueue()" class="px-5 py-3 rounded-xl bg-[#2D4735] text-white text-sm font-semibold hover:bg-[#1F3326] transition" data-th="ค้นหาคิว" data-en="Track">
+            ค้นหาคิว
+          </button>
+        </div>
+
+        <!-- ผลลัพธ์เช็กคิว -->
+        <div id="queue-result" class="mt-6 text-left bg-[#FAF7F2] p-5 rounded-2xl border border-[#E6DFD3]">
+          <!-- เติมด้วย JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal สั่งซื้อสำเร็จ (จำลอง) -->
+  <div id="order-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-xl">
+      <div class="text-center">
+        <div class="w-12 h-12 rounded-full bg-[#E8EFEA] text-[#2D4735] flex items-center justify-center mx-auto mb-3 text-2xl">✅</div>
+        <h4 class="text-lg font-bold text-[#1F3326]" data-th="สรุปใบสั่งซื้ออัตโนมัติ (Demo)" data-en="Automated Order Summary (Demo)">สรุปใบสั่งซื้ออัตโนมัติ (Demo)</h4>
+        <p class="text-xs text-[#6B7A70] mt-1" data-th="ระบบสร้างสรุปรายการให้ลูกค้ากดชำระเงินหรือส่งเข้าแชทร้านได้ทันที" data-en="Customers can pay instantly or send this summary to shop DM">
+          ระบบสร้างสรุปรายการให้ลูกค้ากดชำระเงินหรือส่งเข้าแชทร้านได้ทันที
+        </p>
+      </div>
+
+      <div id="modal-details" class="my-4 p-4 rounded-xl bg-[#FAF7F2] border border-[#E6DFD3] text-sm space-y-1.5">
+        <!-- เติมด้วย JS -->
+      </div>
+
+      <div class="flex gap-2">
+        <button onclick="closeOrderModal()" class="flex-1 py-2.5 rounded-xl border border-[#D5CEC2] text-sm font-medium text-[#5C6960]" data-th="ปิดหน้าต่าง" data-en="Close">ปิดหน้าต่าง</button>
+        <button onclick="closeOrderModal()" class="flex-1 py-2.5 rounded-xl bg-[#4A6B53] text-white text-sm font-semibold" data-th="จำลองชำระเงินสำเร็จ" data-en="Simulate Payment">จำลองชำระเงินสำเร็จ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ปุ่มลอยเปิดโหมดหลังบ้าน (Admin Demo Panel) -->
+  <button onclick="toggleAdminPanel()" class="fixed bottom-4 right-4 z-40 px-4 py-3 rounded-full bg-[#1F3326] text-white text-xs sm:text-sm font-semibold shadow-lg flex items-center gap-2 hover:bg-black transition border border-[#4A6B53]">
+    ⚙️ <span data-th="โหมดหลังบ้านร้านค้า (กดลองจัดการ)" data-en="Shop Admin Mode (Demo)">โหมดหลังบ้านร้านค้า (กดลองจัดการ)</span>
+  </button>
+
+  <!-- Drawer หลังบ้านร้านค้า (สำหรับโชว์พี่เจ้าของร้าน) -->
+  <div id="admin-drawer" class="fixed inset-0 z-50 hidden bg-black/50 flex justify-end">
+    <div class="bg-white w-full max-w-md h-full p-6 overflow-y-auto shadow-2xl">
+      <div class="flex items-center justify-between border-b border-[#EFE9DE] pb-4 mb-5">
+        <div>
+          <h4 class="font-bold text-lg text-[#1F3326]">🛠️ หลังบ้านร้านถักแม่จันทร์ดา</h4>
+          <p class="text-xs text-[#6B7A70]">ตัวอย่างหน้าจอจัดการง่ายๆ สำหรับแอดมิน/เจ้าของร้าน</p>
+        </div>
+        <button onclick="toggleAdminPanel()" class="w-8 h-8 rounded-full bg-[#FAF7F2] text-gray-600 font-bold">✕</button>
+      </div>
+
+      <!-- 1. เปิด/ปิดรับคิวพรีออเดอร์ -->
+      <div class="mb-6 p-4 rounded-2xl bg-[#FAF7F2] border border-[#E6DFD3]">
+        <div class="flex items-center justify-between mb-2">
+          <span class="font-semibold text-sm text-[#1F3326]">สถานะรับงานพรีออเดอร์</span>
+          <button onclick="togglePreorderStatus()" id="admin-preorder-btn" class="px-3 py-1 rounded-full text-xs font-semibold"></button>
+        </div>
+        <p class="text-xs text-[#6B7A70]">เมื่อกดปิด ระบบจะแจ้งหน้าร้านทันทีว่า "ปิดรับงานพรี ขายเฉพาะงานพร้อมส่ง" โดยแอดมินไม่ต้องคอยตอบแชททีละคน</p>
+      </div>
+
+      <!-- 2. จัดการสต็อกงานพร้อมส่ง -->
+      <div class="mb-6">
+        <h5 class="font-semibold text-sm text-[#1F3326] mb-3">อัปเดตสถานะชุด "พร้อมส่ง" (ติ๊กเปิด/ปิดได้ทันที)</h5>
+        <div id="admin-stock-list" class="space-y-2.5">
+          <!-- เติมด้วย JS -->
+        </div>
+      </div>
+
+      <!-- 3. อัปเดตสถานะคิวลูกค้า -->
+      <div>
+        <h5 class="font-semibold text-sm text-[#1F3326] mb-3">อัปเดตคิวงานถัก (FROG-001)</h5>
+        <select onchange="updateQueueStep(this.value)" class="w-full p-3 rounded-xl border border-[#D5CEC2] text-sm bg-[#FAF7F2]">
+          <option value="1">ขั้นที่ 1: ได้รับคิวแล้ว (รอเริ่มถัก)</option>
+          <option value="2" selected>ขั้นที่ 2: คุณยายกำลังขึ้นโครงตัวน้องกบ</option>
+          <option value="3">ขั้นที่ 3: กำลังถักชุดและประกอบตา</option>
+          <option value="4">ขั้นที่ 4: ถักเสร็จแล้ว! พร้อมจัดส่ง</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let lang = 'th';
+    let preorderOpen = false; // ค่าเริ่มต้นอิงจากหน้า IG ปัจจุบันที่ปิดรับพรีชั่วคราว
+    let selectedFrogIndex = 0;
+    let selectedOutfitIndex = 0;
+
+    const frogBases = [
+      { id: 'green', nameTh: 'กบเขียวออริจินัล', nameEn: 'Classic Green Frog', color: '#4A6B53', emoji: '🐸' },
+      { id: 'purple', nameTh: 'กบสีม่วงลิมิเต็ด', nameEn: 'Limited Purple Frog', color: '#7E57C2', emoji: '👾' },
+      { id: 'homeless', nameTh: 'กบไร้บ้าน (รุ่นฮิต)', nameEn: 'Homeless Frog Edition', color: '#8D6E63', emoji: '🎒' }
+    ];
+
+    const outfits = [
+      { id: 'bikini', nameTh: 'ชุดบิกินี่สุดคิ้วท์', nameEn: 'Cute Bikini Set', priceTh: 890, priceUsd: 35, readyStock: true, emoji: '👙' },
+      { id: 'overall', nameTh: 'ชุดเอี๊ยมยีนส์/น้ำตาล', nameEn: 'Cozy Overalls', priceTh: 990, priceUsd: 39, readyStock: true, emoji: '👖' },
+      { id: 'morlam', nameTh: 'ชุดกระโปรงหมอลำ', nameEn: 'Mor-Lam Ruffle Skirt', priceTh: 1190, priceUsd: 45, readyStock: false, emoji: '💃' },
+      { id: 'princess', nameTh: 'ชุดเจ้าหญิงฟรุ้งฟริ้ง', nameEn: 'Princess Gown Set', priceTh: 1290, priceUsd: 49, readyStock: false, emoji: '👑' }
+    ];
+
+    const queues = {
+      'FROG-001': { customer: 'คุณเอ้ (USA 🇺🇸)', item: 'กบเขียวออริจินัล + ชุดเอี๊ยมน้ำตาล', step: 2, est: 'จัดส่งรอบต้นเดือนหน้า' },
+      'FROG-002': { customer: 'คุณพลอย (กทม.)', item: 'กบสีม่วง + ชุดเจ้าหญิง', step: 4, est: 'พร้อมจัดส่งวันนี้!' }
+    };
+
+    function renderAll() {
+      renderBanner();
+      renderFrogOptions();
+      renderOutfitOptions();
+      renderSummary();
+      renderAdminStock();
+      checkQueue();
+    }
+
+    function renderBanner() {
+      const banner = document.getElementById('status-banner');
+      if (preorderOpen) {
+        banner.className = 'bg-[#2D4735] text-white text-center py-2.5 px-4 text-xs sm:text-sm font-medium';
+        banner.innerText = lang === 'th'
+          ? '🟢 เปิดรับจองคิวงานพรีออเดอร์รอบใหม่แล้ว (จำกัด 15 ใบ/รอบ) + มีงานพร้อมส่งกดสั่งได้เลย!'
+          : '🟢 Pre-order Slots OPEN (Limited 15 spots) + Ready-to-ship items available!';
+      } else {
+        banner.className = 'bg-[#7C4A21] text-white text-center py-2.5 px-4 text-xs sm:text-sm font-medium';
+        banner.innerText = lang === 'th'
+          ? '🟠 ช่วงนี้ขออนุญาตปิดรับงานพรีชั่วคราว (เคลียร์คิวเดิม) • สามารถกดสั่ง "งานพร้อมส่ง" ด้านล่างได้เลยค่ะ 🙏'
+          : '🟠 Custom Pre-orders temporarily paused • Ready-to-ship bags are available below! 🙏';
+      }
+    }
+
+    function renderFrogOptions() {
+      const container = document.getElementById('frog-base-options');
+      container.innerHTML = frogBases.map((f, idx) => `
+        <button onclick="selectFrog(${idx})" class="p-3 rounded-xl border text-left transition flex items-center gap-2.5 ${selectedFrogIndex === idx ? 'border-[#4A6B53] bg-[#E8EFEA] font-semibold' : 'border-[#E6DFD3] hover:bg-[#FAF7F2]'}">
+          <span class="w-6 h-6 rounded-full flex items-center justify-center text-white text-xs" style="background:${f.color}">${f.emoji}</span>
+          <span class="text-xs sm:text-sm text-[#1F3326]">${lang === 'th' ? f.nameTh : f.nameEn}</span>
+        </button>
+      `).join('');
+    }
+
+    function renderOutfitOptions() {
+      const container = document.getElementById('outfit-options');
+      container.innerHTML = outfits.map((o, idx) => {
+        const badge = o.readyStock
+          ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#DCFCE7] text-[#166534]">${lang === 'th' ? 'พร้อมส่ง' : 'Ready to Ship'}</span>`
+          : `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#FEF3C7] text-[#92400E]">${lang === 'th' ? 'งานคิวพรี' : 'Made to Order'}</span>`;
+        const price = lang === 'th' ? `฿${o.priceTh.toLocaleString()}` : `$${o.priceUsd} USD`;
+        return `
+          <button onclick="selectOutfit(${idx})" class="p-4 rounded-xl border text-left transition ${selectedOutfitIndex === idx ? 'border-[#4A6B53] bg-[#E8EFEA]' : 'border-[#E6DFD3] hover:bg-[#FAF7F2]'}">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xl">${o.emoji}</span>
+              ${badge}
+            </div>
+            <div class="font-semibold text-sm text-[#1F3326]">${lang === 'th' ? o.nameTh : o.nameEn}</div>
+            <div class="text-xs font-bold text-[#4A6B53] mt-1">${price}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderSummary() {
+      const frog = frogBases[selectedFrogIndex];
+      const outfit = outfits[selectedOutfitIndex];
+      const badge = document.getElementById('summary-badge');
+      const btn = document.getElementById('order-btn');
+
+      document.getElementById('summary-emoji').innerText = `${frog.emoji} ${outfit.emoji}`;
+      document.getElementById('summary-title').innerText = lang === 'th' ? `${frog.nameTh} + ${outfit.nameTh}` : `${frog.nameEn} + ${outfit.nameEn}`;
+      document.getElementById('summary-desc').innerText = lang === 'th' ? 'ถักมือ 100% พร้อมสายสะพายและดีเทลตามแบบ' : '100% Hand-crocheted with strap & details';
+      document.getElementById('summary-price').innerText = lang === 'th' ? `฿${outfit.priceTh.toLocaleString()}` : `$${outfit.priceUsd} USD`;
+
+      if (outfit.readyStock) {
+        badge.className = 'px-2.5 py-1 rounded-full text-xs font-semibold bg-[#DCFCE7] text-[#166534]';
+        badge.innerText = lang === 'th' ? '✅ มีของพร้อมส่งทันที' : '✅ Ready to Ship';
+        btn.disabled = false;
+        btn.className = 'w-full py-3.5 rounded-xl bg-[#4A6B53] text-white font-semibold text-sm hover:bg-[#3A5641] transition shadow-sm';
+        btn.innerText = lang === 'th' ? 'กดสั่งซื้อ (พร้อมส่ง)' : 'Order Ready-to-Ship';
+      } else if (preorderOpen) {
+        badge.className = 'px-2.5 py-1 rounded-full text-xs font-semibold bg-[#FEF3C7] text-[#92400E]';
+        badge.innerText = lang === 'th' ? '🧶 เปิดจองคิวรอบนี้' : '🧶 Pre-order Open';
+        btn.disabled = false;
+        btn.className = 'w-full py-3.5 rounded-xl bg-[#4A6B53] text-white font-semibold text-sm hover:bg-[#3A5641] transition shadow-sm';
+        btn.innerText = lang === 'th' ? 'จองคิวงานถักชุดนี้' : 'Reserve Custom Slot';
+      } else {
+        badge.className = 'px-2.5 py-1 rounded-full text-xs font-semibold bg-gray-200 text-gray-700';
+        badge.innerText = lang === 'th' ? '⏸️ ปิดรับคิวชั่วคราว' : '⏸️ Pre-order Closed';
+        btn.disabled = true;
+        btn.className = 'w-full py-3.5 rounded-xl bg-gray-300 text-gray-600 font-semibold text-sm cursor-not-allowed';
+        btn.innerText = lang === 'th' ? 'ปิดรับคิวชั่วคราว (เลือกชุดพร้อมส่งได้)' : 'Pre-order Paused (Choose Ready-to-Ship)';
+      }
+    }
+
+    function checkQueue() {
+      const code = document.getElementById('queue-input').value.trim().toUpperCase();
+      const box = document.getElementById('queue-result');
+      const data = queues[code];
+
+      if (!data) {
+        box.innerHTML = `<p class="text-xs text-red-600 font-medium">${lang === 'th' ? 'ไม่พบรหัสออเดอร์นี้ (ลองพิมพ์ FROG-001 หรือ FROG-002)' : 'Order ID not found (Try FROG-001 or FROG-002)'}</p>`;
+        return;
+      }
+
+      const stepsTh = ['1. รับคิวแล้ว', '2. ขึ้นโครงตัวกบ', '3. ถักชุด & เก็บรายละเอียด', '4. พร้อมจัดส่ง'];
+      const stepsEn = ['1. Queued', '2. Body Crocheting', '3. Outfit & Details', '4. Ready to Ship'];
+      const steps = lang === 'th' ? stepsTh : stepsEn;
+
+      box.innerHTML = `
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+          <div>
+            <span class="text-xs text-[#6B7A70]">Order: <b>${code}</b> • ${data.customer}</span>
+            <h4 class="font-bold text-sm text-[#1F3326]">${data.item}</h4>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-[#E8EFEA] text-[#2D4735] text-xs font-semibold">${data.est}</span>
+        </div>
+        <div class="grid grid-cols-4 gap-1.5 mt-3">
+          ${steps.map((s, i) => `
+            <div class="p-2 rounded-lg text-center text-[11px] font-medium ${i + 1 <= data.step ? 'bg-[#4A6B53] text-white' : 'bg-white text-gray-400 border border-gray-200'}">
+              ${s}
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderAdminStock() {
+      const btn = document.getElementById('admin-preorder-btn');
+      btn.innerText = preorderOpen ? '🟢 เปิดรับคิวอยู่ (กดเพื่อปิด)' : '🔴 ปิดรับคิวอยู่ (กดเพื่อเปิด)';
+      btn.className = preorderOpen ? 'px-3 py-1 rounded-full text-xs font-semibold bg-[#DCFCE7] text-[#166534]' : 'px-3 py-1 rounded-full text-xs font-semibold bg-[#FEE2E2] text-[#991B1B]';
+
+      const list = document.getElementById('admin-stock-list');
+      list.innerHTML = outfits.map((o, idx) => `
+        <div class="flex items-center justify-between p-3 rounded-xl border border-[#EFE9DE] bg-white">
+          <span class="text-xs font-medium">${o.emoji} ${o.nameTh}</span>
+          <button onclick="toggleOutfitStock(${idx})" class="px-2.5 py-1 rounded-lg text-xs font-semibold ${o.readyStock ? 'bg-[#DCFCE7] text-[#166534]' : 'bg-gray-100 text-gray-600'}">
+            ${o.readyStock ? '✅ พร้อมส่ง' : '⏳ งานคิว'}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function selectFrog(idx) { selectedFrogIndex = idx; renderFrogOptions(); renderSummary(); }
+    function selectOutfit(idx) { selectedOutfitIndex = idx; renderOutfitOptions(); renderSummary(); }
+    function togglePreorderStatus() { preorderOpen = !preorderOpen; renderAll(); }
+    function toggleOutfitStock(idx) { outfits[idx].readyStock = !outfits[idx].readyStock; renderAll(); }
+    function updateQueueStep(val) { queues['FROG-001'].step = parseInt(val); checkQueue(); }
+    function toggleAdminPanel() { document.getElementById('admin-drawer').classList.toggle('hidden'); }
+
+    function toggleLang() {
+      lang = lang === 'th' ? 'en' : 'th';
+      document.querySelectorAll('[data-th]').forEach(el => {
+        el.innerText = el.getAttribute(`data-${lang}`);
+      });
+      renderAll();
+    }
+
+    function openOrderModal() {
+      const frog = frogBases[selectedFrogIndex];
+      const outfit = outfits[selectedOutfitIndex];
+      const price = lang === 'th' ? `฿${outfit.priceTh.toLocaleString()}` : `$${outfit.priceUsd} USD`;
+      document.getElementById('modal-details').innerHTML = `
+        <div><b>สินค้า:</b> ${frog.nameTh} + ${outfit.nameTh}</div>
+        <div><b>ประเภท:</b> ${outfit.readyStock ? 'งานพร้อมส่ง' : 'จองคิวพรีออเดอร์'}</div>
+        <div><b>ยอดชำระ:</b> ${price}</div>
+      `;
+      document.getElementById('order-modal').classList.remove('hidden');
+    }
+
+    function closeOrderModal() { document.getElementById('order-modal').classList.add('hidden'); }
+
+    // เริ่มต้นแสดงผล
+    renderAll();
+  </script>
+</body>
+</html>
