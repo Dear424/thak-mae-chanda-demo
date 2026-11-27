@@ -1,255 +1,464 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ร้านถักแม่จันทร์ดา | Thak Mae Chanda</title>
+  <title>ร้านถักแม่จันทร์ดา | IG: @thak_mae_chanda — Handcrafted Frog Bags</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Prompt', sans-serif; background-color: #FAF7F2; color: #262A27; }
-    .card-shadow { box-shadow: 0 8px 24px -6px rgba(45, 71, 53, 0.08); }
+    :root {
+      --moss-dark: #1B3022;
+      --moss-primary: #2D4A36;
+      --moss-soft: #E8EFEA;
+      --cream-bg: #FAF7F2;
+      --warm-sand: #F2ECE1;
+      --terracotta: #8C4A27;
+    }
+    body {
+      font-family: 'Prompt', sans-serif;
+      background-color: var(--cream-bg);
+      color: #232724;
+      background-image:
+        radial-gradient(rgba(45, 74, 54, 0.08) 1px, transparent 1px),
+        radial-gradient(rgba(140, 74, 39, 0.05) 1px, transparent 1px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+    .font-editorial { font-family: 'Playfair Display', 'Prompt', serif; }
+    .luxury-shadow { box-shadow: 0 20px 45px -15px rgba(27, 48, 34, 0.12); }
+    .soft-shadow { box-shadow: 0 8px 24px -6px rgba(27, 48, 34, 0.07); }
+    .stitch-border {
+      background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='24' ry='24' stroke='%23C8BFAFFF' stroke-width='2' stroke-dasharray='8%2c 8' stroke-dashoffset='0' stroke-linecap='round'/%3e%3c/svg%3e");
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float { animation: floatSlow 4s ease-in-out infinite; }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #FAF7F2; }
+    ::-webkit-scrollbar-thumb { background: #C5BDB0; border-radius: 99px; }
   </style>
 </head>
-<body class="pb-24">
+<body class="pb-28 antialiased selection:bg-[#2D4A36] selection:text-white">
 
-  <!-- Navbar -->
-  <nav class="sticky top-0 z-40 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#E6DFD3]">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <img src="IMG_7605.png" onerror="this.src='IMG_7608.jpeg'" alt="Logo" class="w-11 h-11 rounded-full object-cover border border-[#4A6B53]" />
-        <div>
-          <h1 class="font-bold text-base sm:text-lg text-[#1F3326] leading-tight" data-th="ร้านถักแม่จันทร์ดา" data-en="Thak Mae Chanda">ร้านถักแม่จันทร์ดา</h1>
-          <p class="text-xs text-[#6B7A70]">@thak_mae_chanda • Artisanal Hand-Crocheted Bags</p>
+  <!-- Top Announcement Bar (Live Status) -->
+  <div id="status-banner" class="text-white text-center py-2.5 px-4 text-xs sm:text-sm font-medium tracking-wide transition-all duration-300"></div>
+
+  <!-- Sticky Navigation -->
+  <nav class="sticky top-0 z-40 bg-[#FAF7F2]/90 backdrop-blur-lg border-b border-[#E5DEC9]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3.5 group">
+        <div class="relative">
+          <img src="IMG_7605.png" onerror="this.src='IMG_7608.jpeg'" alt="ร้านถักแม่จันทร์ดา" class="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover border-2 border-[#2D4A36] group-hover:scale-105 transition" />
+          <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-emerald-500 border-2 border-[#FAF7F2] rounded-full"></span>
         </div>
-      </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-bold text-base sm:text-lg text-[#1B3022] tracking-tight" data-th="ร้านถักแม่จันทร์ดา" data-en="Thak Mae Chanda">ร้านถักแม่จันทร์ดา</h1>
+            <span class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-[#E8EFEA] text-[#2D4A36] text-[10px] font-semibold">Handmade Studio</span>
+          </div>
+          <p class="text-xs font-medium text-[#4A6B53]">IG: @thak_mae_chanda</p>
+        </div>
+      </a>
 
-      <div class="flex items-center gap-3">
-        <a href="#gallery-section" class="hidden md:inline-block text-sm text-[#4A6B53] hover:underline" data-th="แกลเลอรีผลงาน" data-en="Gallery">แกลเลอรีผลงาน</a>
-        <a href="#queue-section" class="hidden sm:inline-block text-sm text-[#4A6B53] hover:underline" data-th="เช็กสถานะคิว" data-en="Track Queue">เช็กสถานะคิว</a>
-        <button onclick="toggleLang()" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#2D4735] text-white hover:bg-[#1F3326] transition">
+      <div class="flex items-center gap-2 sm:gap-5">
+        <a href="#customizer" class="hidden md:inline-block text-sm font-medium text-[#3D4A41] hover:text-[#1B3022] transition" data-th="ออกแบบน้องกบ" data-en="Customize">ออกแบบน้องกบ</a>
+        <a href="#gallery-section" class="hidden md:inline-block text-sm font-medium text-[#3D4A41] hover:text-[#1B3022] transition" data-th="ผลงาน & รีวิว USA" data-en="Gallery & Reviews">ผลงาน & รีวิว USA</a>
+        <a href="#queue-section" class="text-xs sm:text-sm font-semibold text-[#2D4A36] bg-[#E8EFEA] hover:bg-[#DCE7DF] px-3.5 py-2 rounded-full transition" data-th="เช็กคิวงานถัก" data-en="Track Queue">เช็กคิวงานถัก</a>
+        <button onclick="toggleLang()" class="px-3.5 py-2 rounded-full text-xs font-bold bg-[#1B3022] text-white hover:bg-[#2D4A36] transition shadow-xs">
           TH / EN
         </button>
       </div>
     </div>
   </nav>
 
-  <!-- Status Banner -->
-  <div id="status-banner" class="text-white text-center py-2.5 px-4 text-xs sm:text-sm font-medium transition-colors"></div>
-
   <!-- Hero Section -->
-  <header class="max-w-6xl mx-auto px-4 pt-6 pb-4">
-    <div class="bg-white rounded-3xl p-6 sm:p-10 card-shadow border border-[#EFE9DE] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-      <div class="lg:col-span-6 space-y-4">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F3EFE6] text-[#5C4328] text-xs font-medium">
-          <span class="w-2 h-2 rounded-full bg-[#4A6B53]"></span>
-          <span data-th="งานฝีมือถักมือ 100% • จัดส่งทั่วไทยและต่างประเทศ (USA)" data-en="100% Hand-Crocheted • Thailand & Worldwide Shipping">งานฝีมือถักมือ 100% • จัดส่งทั่วไทยและต่างประเทศ (USA)</span>
-        </div>
-        <h2 class="text-2xl sm:text-4xl font-bold text-[#1F3326] leading-snug" data-th="กระเป๋าน้องกบถักมือ ออกแบบชุดและดีเทลได้ตามสไตล์คุณ" data-en="Bespoke Hand-Crocheted Frog Bags & Custom Outfits">
-          กระเป๋าน้องกบถักมือ ออกแบบชุดและดีเทลได้ตามสไตล์คุณ
-        </h2>
-        <p class="text-sm sm:text-base text-[#5C6960] leading-relaxed" data-th="เลือกจับคู่ชุดแฟชั่นให้น้องกบ ตั้งแต่ชุดบิกินี่ เอี๊ยม กระโปรงหมอลำ ไปจนถึงชุดเจ้าหญิง พร้อมสั่งเพิ่มดอกไม้ โบว์หวานๆ ช่อผม หรือสายหลากสีได้ในคลิกเดียว" data-en="Customize your frog bag with outfits from bikinis and overalls to princess gowns, plus custom floral accents, bows, and colorful straps.">
-          เลือกจับคู่ชุดแฟชั่นให้น้องกบ ตั้งแต่ชุดบิกินี่ เอี๊ยม กระโปรงหมอลำ ไปจนถึงชุดเจ้าหญิง พร้อมสั่งเพิ่มดอกไม้ โบว์หวานๆ ช่อผม หรือสายหลากสีได้ในคลิกเดียว
-        </p>
-        <div class="flex flex-wrap gap-3 pt-2">
-          <a href="#customizer" class="px-6 py-3 rounded-xl bg-[#2D4735] text-white text-sm font-semibold hover:bg-[#1F3326] transition" data-th="เลือกแบบและสั่งทำ" data-en="Customize Now">เลือกแบบและสั่งทำ</a>
-          <a href="#queue-section" class="px-6 py-3 rounded-xl bg-[#FAF7F2] text-[#2D4735] border border-[#D5CEC2] text-sm font-semibold hover:bg-[#F0EBE1] transition" data-th="ตรวจสอบคิวงานถัก" data-en="Track Order Status">ตรวจสอบคิวงานถัก</a>
-        </div>
-      </div>
+  <header class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10 pb-6">
+    <div class="bg-white rounded-[2rem] p-6 sm:p-10 lg:p-12 luxury-shadow border border-[#ECE4D5] relative overflow-hidden">
+      <!-- Subtle Frog Silhouette & Yarn Stitch Watermark -->
+      <svg class="absolute -right-10 -bottom-10 w-72 h-72 text-[#2D4A36]/[0.04] pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
+        <circle cx="62" cy="52" r="24"/><circle cx="138" cy="52" r="24"/>
+        <ellipse cx="100" cy="118" rx="74" ry="56"/>
+        <path d="M55 125 Q100 155 145 125" stroke="white" stroke-width="6" fill="none" stroke-linecap="round"/>
+      </svg>
 
-      <!-- โชว์รูปจริงจาก GitHub -->
-      <div class="lg:col-span-6 grid grid-cols-3 gap-2.5">
-        <img src="IMG_7608.jpeg" alt="Frog 1" class="rounded-2xl w-full h-44 sm:h-60 object-cover border border-[#E6DFD3]" />
-        <img src="IMG_7609.jpeg" alt="Frog 2" class="rounded-2xl w-full h-44 sm:h-60 object-cover border border-[#E6DFD3] mt-4" />
-        <img src="194BBCEC-B9BB-4445-A96D-DF7244144BA6.jpeg" alt="USA Review" class="rounded-2xl w-full h-44 sm:h-60 object-cover border border-[#E6DFD3]" />
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative z-10">
+        <!-- Left Copy -->
+        <div class="lg:col-span-6 space-y-5">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#F5EFE4] border border-[#E5D9C3] text-[#6E4726] text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-[#2D4A36] animate-ping"></span>
+            <span data-th="งานถักมือ 100% ทีละใบ • ส่งความน่ารักจากไทยสู่ USA & ทั่วโลก" data-en="100% Handcrafted Stitch by Stitch • Shipped from Thailand to USA & Worldwide">งานถักมือ 100% ทีละใบ • ส่งความน่ารักจากไทยสู่ USA & ทั่วโลก</span>
+          </div>
+
+          <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#1B3022] leading-[1.2] tracking-tight" data-th="กระเป๋าน้องกบถักมือ ออกแบบชุดและดีเทลในสไตล์คุณ" data-en="Hand-Crocheted Frog Bags Customized in Your Style">
+            กระเป๋าน้องกบถักมือ ออกแบบชุดและดีเทลในสไตล์คุณ
+          </h2>
+
+          <p class="text-sm sm:text-base text-[#556159] leading-relaxed" data-th="ทุกใบถักด้วยความตั้งใจจากฝีมือคุณยาย เลือกแมตช์ชุดแฟชั่นให้น้องกบได้ตั้งแต่บิกินี่ เอี๊ยม กระโปรงหมอลำ ชุดเจ้าหญิง พร้อมเพิ่มดอกไม้ โบว์ หรือพิมพ์รีเควสสีและแบบที่คุณต้องการได้อิสระ" data-en="Every frog bag is lovingly hand-crocheted. Mix and match outfits from bikinis and overalls to princess gowns, add floral details, or request custom colors freely.">
+            ทุกใบถักด้วยความตั้งใจจากฝีมือคุณยาย เลือกแมตช์ชุดแฟชั่นให้น้องกบได้ตั้งแต่บิกินี่ เอี๊ยม กระโปรงหมอลำ ชุดเจ้าหญิง พร้อมเพิ่มดอกไม้ โบว์ หรือพิมพ์รีเควสสีและแบบที่คุณต้องการได้อิสระ
+          </p>
+
+          <!-- Action Buttons + Thai Social Channels -->
+          <div class="pt-2 space-y-3">
+            <div class="flex flex-wrap gap-3">
+              <a href="#customizer" class="px-6 py-3.5 rounded-2xl bg-[#1B3022] text-white text-sm font-semibold hover:bg-[#2D4A36] transition shadow-md flex items-center gap-2">
+                <span data-th="เริ่มออกแบบและจองคิวงานถัก" data-en="Customize & Reserve Queue">เริ่มออกแบบและจองคิวงานถัก</span>
+                <span>→</span>
+              </a>
+              <a href="#queue-section" class="px-6 py-3.5 rounded-2xl bg-[#FAF7F2] text-[#1B3022] border border-[#D4CBB9] text-sm font-semibold hover:bg-[#EFE9DD] transition" data-th="ตรวจสอบลำดับคิว" data-en="Check Queue Status">
+                ตรวจสอบลำดับคิว
+              </a>
+            </div>
+
+            <!-- ช่องทางติดต่อร้านแบบไทยๆ -->
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <span class="text-xs text-[#6B7A70] mr-1" data-th="ทักพูดคุยกับแอดมิน:" data-en="Chat with Admin:">ทักพูดคุยกับแอดมิน:</span>
+              <a href="https://line.me" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#06C755]/10 text-[#059642] border border-[#06C755]/25 text-xs font-semibold hover:bg-[#06C755]/20 transition">
+                <span class="w-2 h-2 rounded-full bg-[#06C755]"></span> LINE OA ร้าน
+              </a>
+              <a href="https://www.facebook.com/share/1Eu7R8JUG8/" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1877F2]/10 text-[#1877F2] border border-[#1877F2]/25 text-xs font-semibold hover:bg-[#1877F2]/20 transition">
+                <span class="w-2 h-2 rounded-full bg-[#1877F2]"></span> Facebook เพจ
+              </a>
+              <a href="https://instagram.com/thak_mae_chanda" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#E1306C]/10 text-[#C13584] border border-[#E1306C]/25 text-xs font-semibold hover:bg-[#E1306C]/20 transition">
+                <span class="w-2 h-2 rounded-full bg-[#E1306C]"></span> IG: @thak_mae_chanda
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Collage (Real Photos) -->
+        <div class="lg:col-span-6 grid grid-cols-12 gap-3 items-center">
+          <div class="col-span-7 space-y-3">
+            <div class="relative rounded-2xl overflow-hidden border border-[#E5DEC9] group">
+              <img src="IMG_7608.jpeg" alt="กระเป๋ากบถักมือ" class="w-full h-56 sm:h-64 object-cover group-hover:scale-105 transition duration-500" />
+              <div class="absolute bottom-2.5 left-2.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur-xs text-[11px] font-semibold text-[#1B3022]">
+                งานถักมือละเอียดทุกฝีเข็ม
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <img src="IMG_7612.jpeg" alt="แบบชุดกระโปรง" class="w-full h-32 sm:h-36 object-cover rounded-2xl border border-[#E5DEC9]" />
+              <img src="IMG_7614.jpeg" alt="แบบชุดแฟชั่น" class="w-full h-32 sm:h-36 object-cover rounded-2xl border border-[#E5DEC9]" />
+            </div>
+          </div>
+          <div class="col-span-5 space-y-3">
+            <div class="relative rounded-2xl overflow-hidden border border-[#E5DEC9] animate-float">
+              <img src="194BBCEC-B9BB-4445-A96D-DF7244144BA6.jpeg" alt="ลูกค้า USA รีวิว" class="w-full h-64 sm:h-72 object-cover" />
+              <div class="absolute bottom-2.5 left-2.5 right-2.5 px-3 py-1.5 rounded-xl bg-[#1B3022]/85 backdrop-blur-xs text-white text-[11px] font-medium text-center">
+                รีวิวลูกค้าจริงจาก USA
+              </div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-[#F5EFE4] border border-[#E5D9C3] text-center">
+              <div class="text-xs font-bold text-[#1B3022]" data-th="คิวงานถักโปร่งใส 100%" data-en="100% Transparent Queue">คิวงานถักโปร่งใส 100%</div>
+              <div class="text-[11px] text-[#6E4726] mt-0.5" data-th="สั่งก่อนได้คิวก่อน เช็กสถานะได้ตลอด" data-en="First-come first-served tracking">สั่งก่อนได้คิวก่อน เช็กสถานะได้ตลอด</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- Customizer Section -->
-  <main id="customizer" class="max-w-6xl mx-auto px-4 py-6">
-    <div class="mb-5">
-      <h3 class="text-xl sm:text-2xl font-bold text-[#1F3326]" data-th="เลือกแบบชุดและพร็อพตกแต่งน้องกบ" data-en="Select Outfit & Custom Details">เลือกแบบชุดและพร็อพตกแต่งน้องกบ</h3>
-      <p class="text-xs sm:text-sm text-[#6B7A70]" data-th="แสดงสถานะพร้อมส่งและงานคิวแบบเรียลไทม์ พร้อมคำนวณราคาสุทธิทันที" data-en="Real-time stock availability and instant price calculation">แสดงสถานะพร้อมส่งและงานคิวแบบเรียลไทม์ พร้อมคำนวณราคาสุทธิทันที</p>
+  <!-- Main Customizer & Order Form -->
+  <main id="customizer" class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-[#4A6B53]" data-th="BESPOKE CROCHET STUDIO" data-en="BESPOKE CROCHET STUDIO">BESPOKE CROCHET STUDIO</span>
+        <h3 class="text-2xl sm:text-3xl font-bold text-[#1B3022] mt-1" data-th="เลือกแบบชุดและสั่งปรับแต่งน้องกบของคุณ" data-en="Design & Customize Your Frog Bag">เลือกแบบชุดและสั่งปรับแต่งน้องกบของคุณ</h3>
+      </div>
+      <p class="text-xs sm:text-sm text-[#6B7A70]" data-th="เลือกแบบที่ชอบ หรือพิมพ์รีเควสเพิ่มเติมได้ตามใจ" data-en="Choose a style or write your own custom request">เลือกแบบที่ชอบ หรือพิมพ์รีเควสเพิ่มเติมได้ตามใจ</p>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <!-- ฝั่งซ้าย: ตัวเลือก -->
-      <div class="lg:col-span-8 space-y-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-7">
+      <!-- Left Column: Steps 1-4 -->
+      <div class="lg:col-span-7 space-y-6">
 
-        <!-- 1. เลือกตัวน้องกบ -->
-        <div class="bg-white p-5 sm:p-6 rounded-2xl border border-[#EFE9DE]">
-          <h4 class="text-sm font-bold text-[#1F3326] mb-3" data-th="1. เลือกสีตัวน้องกบ" data-en="1. Select Frog Base">1. เลือกสีตัวน้องกบ</h4>
+        <!-- Step 1: Frog Base -->
+        <div class="bg-white p-5 sm:p-6 rounded-3xl border border-[#ECE4D5] soft-shadow">
+          <div class="flex items-center gap-2.5 mb-4">
+            <span class="w-6 h-6 rounded-full bg-[#1B3022] text-white text-xs font-bold flex items-center justify-center">1</span>
+            <h4 class="text-sm sm:text-base font-bold text-[#1B3022]" data-th="เลือกตัวน้องกบ (รุ่นหลัก)" data-en="Select Frog Base">เลือกตัวน้องกบ (รุ่นหลัก)</h4>
+          </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="frog-base-options"></div>
         </div>
 
-        <!-- 2. เลือกชุดหลัก (โชว์รูปจริงในการ์ด) -->
-        <div class="bg-white p-5 sm:p-6 rounded-2xl border border-[#EFE9DE]">
-          <h4 class="text-sm font-bold text-[#1F3326] mb-3" data-th="2. เลือกชุดแฟชั่นให้น้องกบ" data-en="2. Select Outfit Style">2. เลือกชุดแฟชั่นให้น้องกบ</h4>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="outfit-options"></div>
+        <!-- Step 2: Outfits with Real Photos -->
+        <div class="bg-white p-5 sm:p-6 rounded-3xl border border-[#ECE4D5] soft-shadow">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-[#1B3022] text-white text-xs font-bold flex items-center justify-center">2</span>
+              <h4 class="text-sm sm:text-base font-bold text-[#1B3022]" data-th="เลือกชุดแฟชั่นให้น้องกบ" data-en="Select Outfit Style">เลือกชุดแฟชั่นให้น้องกบ</h4>
+            </div>
+            <span class="text-xs text-[#6B7A70]" data-th="ภาพจากสินค้าจริงทุกแบบ" data-en="Real product photos">ภาพจากสินค้าจริงทุกแบบ</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5" id="outfit-options"></div>
         </div>
 
-        <!-- 3. ออปชันตกแต่งเพิ่ม -->
-        <div class="bg-white p-5 sm:p-6 rounded-2xl border border-[#EFE9DE]">
-          <div class="flex items-center justify-between mb-3">
-            <h4 class="text-sm font-bold text-[#1F3326]" data-th="3. เพิ่มดีเทลและพร็อพตกแต่ง (เลือกได้หลายรายการ)" data-en="3. Add Custom Details (Multi-select)">3. เพิ่มดีเทลและพร็อพตกแต่ง (เลือกได้หลายรายการ)</h4>
-            <span class="text-xs text-[#6B7A70]" data-th="เลือกเพิ่มได้ตามต้องการ" data-en="Optional">เลือกเพิ่มได้ตามต้องการ</span>
+        <!-- Step 3: Add-ons -->
+        <div class="bg-white p-5 sm:p-6 rounded-3xl border border-[#ECE4D5] soft-shadow">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-[#1B3022] text-white text-xs font-bold flex items-center justify-center">3</span>
+              <h4 class="text-sm sm:text-base font-bold text-[#1B3022]" data-th="เพิ่มพร็อพและดีเทลตกแต่ง (เลือกได้หลายรายการ)" data-en="Add Cute Details & Accessories">เพิ่มพร็อพและดีเทลตกแต่ง (เลือกได้หลายรายการ)</h4>
+            </div>
+            <span class="text-xs text-[#6B7A70]" data-th="ไม่บังคับ" data-en="Optional">ไม่บังคับ</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="addon-options"></div>
         </div>
+
+        <!-- Step 4: Free-form Custom Request -->
+        <div class="bg-white p-5 sm:p-6 rounded-3xl border border-[#ECE4D5] soft-shadow">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="w-6 h-6 rounded-full bg-[#8C4A27] text-white text-xs font-bold flex items-center justify-center">4</span>
+            <h4 class="text-sm sm:text-base font-bold text-[#1B3022]" data-th="รีเควสปรับแต่งอิสระ (สี / ทรง / ดีเทลนอกเหนือจากแบบ)" data-en="Custom Request & Special Notes">รีเควสปรับแต่งอิสระ (สี / ทรง / ดีเทลนอกเหนือจากแบบ)</h4>
+          </div>
+          <p class="text-xs text-[#6B7A70] mb-3" data-th="เพราะงานร้านเราปรับแต่งได้ตามใจลูกค้า สามารถพิมพ์บอกสีชุดที่อยากเปลี่ยน หรือดีเทลพิเศษที่อยากให้คุณยายถักเพิ่มได้เลยค่ะ" data-en="Tell us any custom color changes, strap length, or special requests for your frog bag.">
+            เพราะงานร้านเราปรับแต่งได้ตามใจลูกค้า สามารถพิมพ์บอกสีชุดที่อยากเปลี่ยน หรือดีเทลพิเศษที่อยากให้คุณยายถักเพิ่มได้เลยค่ะ
+          </p>
+          <textarea id="custom-note-input" rows="3" placeholder="ตัวอย่าง: ขอเปลี่ยนชุดเป็นสีชมพูพาสเทล ติดดอกไม้สีขาว 2 ดอกตรงสายสะพาย และขอสายยาวขึ้น 2 นิ้วค่ะ..." class="w-full p-3.5 rounded-2xl border border-[#D4CBB9] bg-[#FAF7F2] text-xs sm:text-sm focus:outline-none focus:border-[#2D4A36] transition"></textarea>
+        </div>
       </div>
 
-      <!-- ฝั่งขวา: สรุปออเดอร์ -->
-      <div class="lg:col-span-4">
-        <div class="bg-white p-6 rounded-2xl border border-[#EFE9DE] card-shadow sticky top-20">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-semibold uppercase tracking-wider text-[#6B7A70]" data-th="สรุปรายการสั่งทำ" data-en="Order Summary">สรุปรายการสั่งทำ</span>
-            <span id="summary-badge" class="px-2.5 py-1 rounded-full text-xs font-semibold"></span>
+      <!-- Right Column: Sticky Order Summary & Customer Shipping Form -->
+      <div class="lg:col-span-5">
+        <div class="bg-white p-6 rounded-3xl border border-[#ECE4D5] luxury-shadow sticky top-24 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#6B7A70]" data-th="ใบสรุปรายการสั่งทำ / จองคิว" data-en="Order & Queue Summary">ใบสรุปรายการสั่งทำ / จองคิว</span>
+            <span id="summary-badge" class="px-3 py-1 rounded-full text-xs font-semibold"></span>
           </div>
 
-          <img id="summary-img" src="IMG_7608.jpeg" alt="Preview" class="w-full h-48 object-cover rounded-xl border border-[#EFE9DE] mb-3" />
+          <!-- Selected Item Card -->
+          <div class="flex gap-4 items-center bg-[#FAF7F2] p-3.5 rounded-2xl border border-[#E5DEC9]">
+            <img id="summary-img" src="IMG_7608.jpeg" alt="Preview" class="w-20 h-20 sm:w-24 sm:h-24 object-cover rounded-xl border border-[#D4CBB9] shrink-0" />
+            <div class="min-w-0 flex-1">
+              <h4 class="font-bold text-sm sm:text-base text-[#1B3022] leading-snug" id="summary-title">-</h4>
+              <div id="summary-addons" class="mt-2 flex flex-wrap gap-1"></div>
+            </div>
+          </div>
 
-          <h4 class="font-bold text-base text-[#1F3326]" id="summary-title">-</h4>
-          <div id="summary-addons" class="mt-2 flex flex-wrap gap-1.5 min-h-[24px]"></div>
-
-          <div class="mt-4 pt-3 border-t border-[#EFE9DE] space-y-2 text-sm">
-            <div class="flex justify-between text-xs text-[#6B7A70]">
+          <!-- Price Breakdown -->
+          <div class="space-y-2 text-xs sm:text-sm border-t border-b border-[#ECE4D5] py-3.5">
+            <div class="flex justify-between text-[#6B7A70]">
               <span data-th="ราคาชุดหลัก:" data-en="Base Outfit:">ราคาชุดหลัก:</span>
-              <span id="summary-base-price">฿0</span>
+              <span class="font-medium text-[#232724]" id="summary-base-price">฿0</span>
             </div>
-            <div class="flex justify-between text-xs text-[#6B7A70]">
-              <span data-th="พร็อพตกแต่งเพิ่ม:" data-en="Add-ons:">พร็อพตกแต่งเพิ่ม:</span>
-              <span id="summary-addon-price">+฿0</span>
+            <div class="flex justify-between text-[#6B7A70]">
+              <span data-th="พร็อพตกแต่งเพิ่ม:" data-en="Add-ons Total:">พร็อพตกแต่งเพิ่ม:</span>
+              <span class="font-medium text-[#232724]" id="summary-addon-price">+฿0</span>
             </div>
-            <div class="flex justify-between items-baseline pt-2 border-t border-dashed border-[#E6DFD3]">
-              <span class="font-semibold text-[#1F3326]" data-th="ยอดรวมสุทธิ:" data-en="Total:">ยอดรวมสุทธิ:</span>
-              <span class="font-bold text-xl text-[#2D4735]" id="summary-price">฿0</span>
+            <div class="flex justify-between items-baseline pt-2 border-t border-dashed border-[#D4CBB9]">
+              <span class="font-bold text-[#1B3022]" data-th="ยอดประเมินรวม:" data-en="Estimated Total:">ยอดประเมินรวม:</span>
+              <span class="font-bold text-2xl text-[#1B3022]" id="summary-price">฿0</span>
             </div>
           </div>
 
-          <div class="mt-4">
-            <label class="block text-xs font-medium text-[#5C6960] mb-1" data-th="ชื่อผู้สั่งซื้อ / IG (สำหรับออกรหัสคิว)" data-en="Your Name / IG Handle">ชื่อผู้สั่งซื้อ / IG (สำหรับออกรหัสคิว)</label>
-            <input type="text" id="customer-name-input" placeholder="เช่น คุณนิดา (@nida_shop)" class="w-full px-3 py-2 rounded-xl border border-[#D5CEC2] bg-[#FAF7F2] text-xs focus:outline-none focus:border-[#4A6B53]" />
+          <!-- Customer Details Form (Required for Pre-order & Ready-to-ship) -->
+          <div class="space-y-2.5 bg-[#FAF7F2] p-4 rounded-2xl border border-[#E5DEC9]">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-[#1B3022]" data-th="ข้อมูลผู้สั่งซื้อและที่อยู่จัดส่ง *" data-en="Customer & Shipping Details *">ข้อมูลผู้สั่งซื้อและที่อยู่จัดส่ง *</span>
+              <span class="text-[11px] text-[#8C4A27]" data-th="ใช้สำหรับออกรหัสคิว" data-en="For queue registration">ใช้สำหรับออกรหัสคิว</span>
+            </div>
+            <input type="text" id="cust-name" placeholder="ชื่อ-นามสกุล / ชื่อ IG หรือ LINE ของคุณ *" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D4CBB9] bg-white text-xs focus:outline-none focus:border-[#2D4A36]" />
+            <input type="tel" id="cust-phone" placeholder="เบอร์โทรศัพท์ติดต่อ (หรือ WhatsApp สำหรับต่างชาติ) *" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D4CBB9] bg-white text-xs focus:outline-none focus:border-[#2D4A36]" />
+            <textarea id="cust-address" rows="2" placeholder="ที่อยู่จัดส่งพัสดุ (บ้านเลขที่ ตำบล อำเภอ จังหวัด รหัสไปรษณีย์ / Country) *" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D4CBB9] bg-white text-xs focus:outline-none focus:border-[#2D4A36]"></textarea>
           </div>
 
-          <button onclick="submitDemoOrder()" id="order-btn" class="mt-4 w-full py-3.5 rounded-xl bg-[#2D4735] text-white font-semibold text-sm hover:bg-[#1F3326] transition">
-            ยืนยันรายการสั่งซื้อ
+          <button onclick="submitDemoOrder()" id="order-btn" class="w-full py-4 rounded-2xl bg-[#1B3022] text-white font-semibold text-sm hover:bg-[#2D4A36] transition shadow-md">
+            ยืนยันออเดอร์และรับรหัสคิวทันที
           </button>
-          <p class="text-[11px] text-center text-[#8A968E] mt-2" data-th="รองรับ PromptPay, บัตรเครดิต และ PayPal สำหรับลูกค้าต่างประเทศ" data-en="Supports PromptPay, Credit Cards & PayPal">
-            รองรับ PromptPay, บัตรเครดิต และ PayPal สำหรับลูกค้าต่างประเทศ
+          <p class="text-[11px] text-center text-[#6B7A70] leading-relaxed" data-th="ระบบจะจัดลำดับคิวให้อัตโนมัติตามเวลาที่กดสั่งซื้อ และแจ้งช่องทางชำระเงินตามที่ร้านกำหนด" data-en="Queue is assigned automatically first-come, first-served.">
+            ระบบจะจัดลำดับคิวให้อัตโนมัติตามเวลาที่กดสั่งซื้อ และแจ้งช่องทางชำระเงินตามที่ร้านกำหนด
           </p>
         </div>
       </div>
     </div>
   </main>
 
-  <!-- Gallery Showcase (โชว์รูปจริงครบทุกใบ) -->
-  <section id="gallery-section" class="max-w-6xl mx-auto px-4 py-6">
-    <div class="mb-4">
-      <h3 class="text-xl font-bold text-[#1F3326]" data-th="ผลงานจริงและรีวิวจากลูกค้าทั่วโลก" data-en="Craftsmanship & Worldwide Customer Reviews">ผลงานจริงและรีวิวจากลูกค้าทั่วโลก</h3>
-      <p class="text-xs sm:text-sm text-[#6B7A70]" data-th="ภาพถ่ายจากสินค้าจริงทุกใบ พร้อมส่งมอบความประทับใจทั้งในไทยและ USA" data-en="Real product photos and customer moments from Thailand to the USA">ภาพถ่ายจากสินค้าจริงทุกใบ พร้อมส่งมอบความประทับใจทั้งในไทยและ USA</p>
-    </div>
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-      <img src="IMG_7612.jpeg" alt="Work 1" class="rounded-2xl w-full h-48 sm:h-56 object-cover border border-[#E6DFD3]" />
-      <img src="IMG_7614.jpeg" alt="Work 2" class="rounded-2xl w-full h-48 sm:h-56 object-cover border border-[#E6DFD3]" />
-      <img src="IMG_7615.jpeg" alt="Work 3" class="rounded-2xl w-full h-48 sm:h-56 object-cover border border-[#E6DFD3]" />
-      <img src="C04A8170-C9CB-4036-BC6F-453AFAE40E0C.jpeg" alt="USA Review 2" class="rounded-2xl w-full h-48 sm:h-56 object-cover border border-[#E6DFD3]" />
-      <img src="53CFA0CB-418C-4D50-9211-BD153D16DEE6.jpeg" alt="USA Review 3" class="rounded-2xl w-full h-48 sm:h-56 object-cover border border-[#E6DFD3] sm:col-span-2" />
-      <img src="IMG_7608.jpeg" alt="Work 4" class="rounded-2xl w-full h-48 sm:h-56 object-cover border border-[#E6DFD3]" />
-      <img src="IMG_7609.jpeg" alt="Work 5" class="rounded-2xl w-full h-48 sm:h-56 object-cover border border-[#E6DFD3]" />
+  <!-- Gallery & International Reviews -->
+  <section id="gallery-section" class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+    <div class="bg-white rounded-[2rem] p-6 sm:p-10 border border-[#ECE4D5] soft-shadow">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#8C4A27]" data-th="CRAFTED WITH LOVE • SHIPPED WORLDWIDE" data-en="CRAFTED WITH LOVE • SHIPPED WORLDWIDE">CRAFTED WITH LOVE • SHIPPED WORLDWIDE</span>
+          <h3 class="text-xl sm:text-2xl font-bold text-[#1B3022] mt-1" data-th="ภาพผลงานถักมือและรีวิวจากลูกค้าจริง (ไทย & USA)" data-en="Real Craftsmanship & Worldwide Customer Reviews">ภาพผลงานถักมือและรีวิวจากลูกค้าจริง (ไทย & USA)</h3>
+        </div>
+        <a href="https://instagram.com/thak_mae_chanda" target="_blank" class="text-xs font-semibold text-[#2D4A36] hover:underline">ดูผลงานเพิ่มเติมใน IG: @thak_mae_chanda →</a>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5">
+        <div class="group relative rounded-2xl overflow-hidden border border-[#E5DEC9]">
+          <img src="IMG_7609.jpeg" alt="Frog Overall" class="w-full h-52 sm:h-64 object-cover group-hover:scale-105 transition duration-500" />
+          <div class="p-2.5 bg-white text-xs font-medium text-[#1B3022]">รุ่นชุดเอี๊ยมสายไขว้</div>
+        </div>
+        <div class="group relative rounded-2xl overflow-hidden border border-[#E5DEC9]">
+          <img src="IMG_7615.jpeg" alt="Frog Collection" class="w-full h-52 sm:h-64 object-cover group-hover:scale-105 transition duration-500" />
+          <div class="p-2.5 bg-white text-xs font-medium text-[#1B3022]">กองทัพน้องกบเตรียมส่งมอบ</div>
+        </div>
+        <div class="group relative rounded-2xl overflow-hidden border border-[#E5DEC9]">
+          <img src="C04A8170-C9CB-4036-BC6F-453AFAE40E0C.jpeg" alt="USA Customer 1" class="w-full h-52 sm:h-64 object-cover group-hover:scale-105 transition duration-500" />
+          <div class="p-2.5 bg-white text-xs font-medium text-[#1B3022]">รีวิวลูกค้าจริงจาก USA</div>
+        </div>
+        <div class="group relative rounded-2xl overflow-hidden border border-[#E5DEC9]">
+          <img src="53CFA0CB-418C-4D50-9211-BD153D16DEE6.jpeg" alt="USA Customer 2" class="w-full h-52 sm:h-64 object-cover group-hover:scale-105 transition duration-500" />
+          <div class="p-2.5 bg-white text-xs font-medium text-[#1B3022]">น้องกบโกอินเตอร์ถึงอเมริกา</div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Order Tracking Section -->
-  <section id="queue-section" class="max-w-6xl mx-auto px-4 py-6">
-    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-[#EFE9DE] card-shadow">
+  <!-- Self-Service Order & Queue Tracking -->
+  <section id="queue-section" class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+    <div class="bg-white rounded-[2rem] p-6 sm:p-10 border border-[#ECE4D5] luxury-shadow stitch-border">
       <div class="max-w-2xl mx-auto">
         <div class="text-center mb-6">
-          <span class="inline-block px-3 py-1 rounded-full bg-[#E8EFEA] text-[#2D4735] text-xs font-semibold mb-2" data-th="ระบบติดตามสถานะออเดอร์" data-en="Order & Queue Tracking">
-            ระบบติดตามสถานะออเดอร์
+          <span class="inline-block px-3.5 py-1 rounded-full bg-[#E8EFEA] text-[#1B3022] text-xs font-bold mb-2" data-th="SELF-SERVICE ORDER TRACKING" data-en="SELF-SERVICE ORDER TRACKING">
+            SELF-SERVICE ORDER TRACKING
           </span>
-          <h3 class="text-xl sm:text-2xl font-bold text-[#1F3326]" data-th="ตรวจสอบลำดับคิวและสถานะการจัดส่ง" data-en="Check Your Production Queue">ตรวจสอบลำดับคิวและสถานะการจัดส่ง</h3>
-          <p class="text-xs sm:text-sm text-[#6B7A70] mt-1" data-th="กรอกรหัสออเดอร์ของคุณเพื่อดูความคืบหน้า (ตัวอย่าง: FROG-001, FROG-002 หรือรหัสใหม่ที่คุณเพิ่งกดสั่ง)" data-en="Enter your Order ID to view live progress (Try: FROG-001 or FROG-002)">
-            กรอกรหัสออเดอร์ของคุณเพื่อดูความคืบหน้า (ตัวอย่าง: <b>FROG-001</b>, <b>FROG-002</b> หรือรหัสใหม่ที่คุณเพิ่งกดสั่ง)
+          <h3 class="text-2xl sm:text-3xl font-bold text-[#1B3022]" data-th="ตรวจสอบลำดับคิวและสถานะงานถัก" data-en="Track Your Queue & Crafting Status">ตรวจสอบลำดับคิวและสถานะงานถัก</h3>
+          <p class="text-xs sm:text-sm text-[#6B7A70] mt-1.5" data-th="กรอกรหัสออเดอร์ของคุณเพื่อเช็กว่าคิวอยู่ลำดับที่เท่าไหร่และถักถึงขั้นตอนไหนแล้ว (ลองกรอก: FROG-001, FROG-002 หรือรหัสใหม่ที่คุณเพิ่งสั่ง)" data-en="Enter your Order ID to view your queue position and live crafting progress (Try: FROG-001 or FROG-002)">
+            กรอกรหัสออเดอร์ของคุณเพื่อเช็กว่าคิวอยู่ลำดับที่เท่าไหร่และถักถึงขั้นตอนไหนแล้ว (ลองกรอก: <b>FROG-001</b>, <b>FROG-002</b> หรือรหัสใหม่ที่คุณเพิ่งสั่ง)
           </p>
         </div>
 
-        <div class="flex gap-2">
-          <input type="text" id="queue-input" value="FROG-001" placeholder="กรอกรหัสออเดอร์ เช่น FROG-001" class="flex-1 px-4 py-3 rounded-xl border border-[#D5CEC2] bg-[#FAF7F2] text-sm focus:outline-none focus:border-[#4A6B53]" />
-          <button onclick="checkQueue()" class="px-6 py-3 rounded-xl bg-[#2D4735] text-white text-sm font-semibold hover:bg-[#1F3326] transition" data-th="ตรวจสอบ" data-en="Track">
-            ตรวจสอบ
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input type="text" id="queue-input" value="FROG-001" placeholder="กรอกรหัสออเดอร์ เช่น FROG-001" class="flex-1 px-4 py-3.5 rounded-2xl border border-[#D4CBB9] bg-[#FAF7F2] text-sm font-medium focus:outline-none focus:border-[#1B3022]" />
+          <button onclick="checkQueue()" class="px-7 py-3.5 rounded-2xl bg-[#1B3022] text-white text-sm font-semibold hover:bg-[#2D4A36] transition shadow-sm" data-th="ตรวจสอบสถานะ" data-en="Check Status">
+            ตรวจสอบสถานะ
           </button>
         </div>
 
-        <div id="queue-result" class="mt-5"></div>
+        <div id="queue-result" class="mt-6"></div>
       </div>
     </div>
   </section>
 
-  <!-- Floating Admin Button -->
-  <button onclick="toggleAdminPanel()" class="fixed bottom-5 right-5 z-40 px-5 py-3 rounded-full bg-[#1F3326] text-white text-xs sm:text-sm font-semibold shadow-xl flex items-center gap-2.5 hover:bg-black transition border border-[#4A6B53]">
-    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-    <span data-th="ระบบหลังบ้านร้านค้า (Admin)" data-en="Shop Admin Dashboard">ระบบหลังบ้านร้านค้า (Admin)</span>
-  </button>
-
-  <!-- Full-Featured Admin Drawer -->
-  <div id="admin-drawer" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex justify-end">
-    <div class="bg-[#FAF7F2] w-full max-w-2xl h-full overflow-y-auto shadow-2xl flex flex-col">
-      <!-- Admin Header -->
-      <div class="bg-[#1F3326] text-white p-5 flex items-center justify-between sticky top-0 z-10">
-        <div>
-          <h4 class="font-bold text-base sm:text-lg">ระบบจัดการร้านถักแม่จันทร์ดา (Admin Dashboard)</h4>
-          <p class="text-xs text-gray-300">จัดการคิวอัตโนมัติ ควบคุมโควตา และอัปเดตสถานะงานถักในที่เดียว</p>
+  <!-- Footer & Thai Social Channels -->
+  <footer id="contact-footer" class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-8">
+    <div class="bg-[#1B3022] text-white rounded-[2rem] p-6 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+      <div class="space-y-2">
+        <div class="flex items-center gap-3">
+          <img src="IMG_7605.png" onerror="this.src='IMG_7608.jpeg'" alt="Logo" class="w-10 h-10 rounded-full object-cover border border-white/30" />
+          <div>
+            <h4 class="font-bold text-lg">ร้านถักแม่จันทร์ดา</h4>
+            <p class="text-xs text-emerald-300 font-medium">IG: @thak_mae_chanda</p>
+          </div>
         </div>
-        <button onclick="toggleAdminPanel()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold">✕</button>
+        <p class="text-xs sm:text-sm text-gray-300 max-w-md pt-1">
+          งานแฮนด์เมดถักมือทุกใบด้วยความใส่ใจ สอบถามรายละเอียดคิวงาน หรือส่งแบบที่อยากให้คุณยายออกแบบ ทักคุยกับแอดมินได้ทุกช่องทางค่ะ
+        </p>
       </div>
 
-      <div class="p-5 space-y-6">
-        <!-- 1. KPI Summary -->
-        <div class="grid grid-cols-3 gap-3">
-          <div class="bg-white p-3.5 rounded-2xl border border-[#E6DFD3]">
-            <div class="text-xs text-[#6B7A70]">คิวทั้งหมดในระบบ</div>
-            <div class="text-xl font-bold text-[#1F3326] mt-1" id="kpi-total-queues">0 คิว</div>
+      <div class="flex flex-wrap gap-3">
+        <a href="https://line.me" target="_blank" class="px-5 py-3 rounded-2xl bg-[#06C755] text-white text-xs sm:text-sm font-semibold hover:opacity-95 transition shadow-sm">
+          แอด LINE OA ร้าน
+        </a>
+        <a href="https://www.facebook.com/share/1Eu7R8JUG8/" target="_blank" class="px-5 py-3 rounded-2xl bg-white text-[#1B3022] text-xs sm:text-sm font-semibold hover:bg-gray-100 transition shadow-sm">
+          แฟนเพจ Facebook
+        </a>
+        <a href="https://instagram.com/thak_mae_chanda" target="_blank" class="px-5 py-3 rounded-2xl bg-white/10 border border-white/20 text-white text-xs sm:text-sm font-semibold hover:bg-white/20 transition">
+          IG: @thak_mae_chanda
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Demo Admin Trigger (Clearly Labeled so Owner Isn't Confused) -->
+  <button onclick="toggleAdminPanel()" class="fixed bottom-4 right-4 z-40 px-4 py-3 rounded-full bg-[#1B3022] text-white text-xs font-semibold shadow-2xl flex items-center gap-2.5 hover:bg-black transition border-2 border-amber-400/70">
+    <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping"></span>
+    <span>[ตัวอย่างระบบหลังบ้าน] กดทดลองจัดการร้าน (ลูกค้าจริงไม่เห็นปุ่มนี้)</span>
+  </button>
+
+  <!-- Full Admin Dashboard Drawer -->
+  <div id="admin-drawer" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-xs flex justify-end">
+    <div class="bg-[#FAF7F2] w-full max-w-3xl h-full overflow-y-auto shadow-2xl flex flex-col">
+      <!-- Sticky Admin Topbar -->
+      <div class="bg-[#1B3022] text-white p-5 sm:p-6 flex items-start sm:items-center justify-between gap-3 sticky top-0 z-20 border-b border-white/10">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-md bg-amber-400/20 text-amber-300 text-[11px] font-semibold mb-1">
+            DEMO ADMIN MODE • ใช้งานจริงจะแยกเป็นลิงก์ลับเฉพาะเจ้าของร้าน
+          </span>
+          <h4 class="font-bold text-lg sm:text-xl">ระบบจัดการร้านถักแม่จันทร์ดา (หลังบ้าน)</h4>
+          <p class="text-xs text-gray-300 mt-0.5">จัดคิวอัตโนมัติตามลำดับ ควบคุมโควตารับงาน และแก้ไขรายการสินค้าได้เอง</p>
+        </div>
+        <button onclick="toggleAdminPanel()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold shrink-0">✕</button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-6">
+        <!-- 1. Live KPI Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-white p-4 rounded-2xl border border-[#E5DEC9] soft-shadow">
+            <div class="text-xs text-[#6B7A70]">ออเดอร์ทั้งหมด</div>
+            <div class="text-2xl font-bold text-[#1B3022] mt-1" id="kpi-total-orders">0</div>
+            <div class="text-[11px] text-[#4A6B53] mt-0.5">รายการในระบบ</div>
           </div>
-          <div class="bg-white p-3.5 rounded-2xl border border-[#E6DFD3]">
-            <div class="text-xs text-[#6B7A70]">คิวที่กำลังถักปัจจุบัน</div>
-            <div class="text-sm font-bold text-[#2D4735] mt-1 truncate" id="kpi-current-queue">-</div>
+          <div class="bg-white p-4 rounded-2xl border border-[#E5DEC9] soft-shadow">
+            <div class="text-xs text-[#6B7A70]">คิวที่กำลังถักอยู่</div>
+            <div class="text-sm font-bold text-[#8C4A27] mt-1.5 truncate" id="kpi-current-queue">-</div>
+            <div class="text-[11px] text-[#6B7A70] mt-1" id="kpi-current-cust">-</div>
           </div>
-          <div class="bg-white p-3.5 rounded-2xl border border-[#E6DFD3]">
-            <div class="text-xs text-[#6B7A70]">โควตาเปิดรับรอบนี้</div>
-            <div class="text-xl font-bold text-[#7C4A21] mt-1" id="kpi-quota">0 / 5</div>
+          <div class="bg-white p-4 rounded-2xl border border-[#E5DEC9] soft-shadow">
+            <div class="text-xs text-[#6B7A70]">โควตารอบนี้</div>
+            <div class="text-2xl font-bold text-[#1B3022] mt-1" id="kpi-quota">0 / 5</div>
+            <div class="text-[11px] text-[#6B7A70] mt-0.5">ปิดรับอัตโนมัติเมื่อเต็ม</div>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-[#E5DEC9] soft-shadow">
+            <div class="text-xs text-[#6B7A70]">ส่งมอบแล้ว</div>
+            <div class="text-2xl font-bold text-emerald-700 mt-1" id="kpi-completed">0</div>
+            <div class="text-[11px] text-[#6B7A70] mt-0.5">ออเดอร์ที่จัดส่งสำเร็จ</div>
           </div>
         </div>
 
-        <!-- 2. Store Controls -->
-        <div class="bg-white p-4 rounded-2xl border border-[#E6DFD3] space-y-3">
-          <h5 class="font-bold text-sm text-[#1F3326]">แผงควบคุมหน้าร้าน (Store Controls)</h5>
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-            <div>
-              <div class="text-xs font-semibold text-[#1F3326]">สถานะรับงานพรีออเดอร์ (Pre-order)</div>
-              <div class="text-[11px] text-[#6B7A70]">ปิดอัตโนมัติเมื่อคิวเต็มโควตา หรือกดเปิด/ปิดเองได้ทันที</div>
+        <!-- 2. Store Owner Controls -->
+        <div class="bg-white p-5 rounded-2xl border border-[#E5DEC9] soft-shadow space-y-4">
+          <div class="flex items-center justify-between border-b border-[#EFE9DE] pb-3">
+            <h5 class="font-bold text-sm sm:text-base text-[#1B3022]">แผงควบคุมหน้าร้าน (ปุ่มควบคุมสำหรับเจ้าของร้าน)</h5>
+            <span class="text-[11px] text-[#4A6B53] font-semibold">มีผลกับหน้าร้านทันที</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-3.5 rounded-xl bg-[#FAF7F2] border border-[#E5DEC9] flex flex-col justify-between gap-2.5">
+              <div>
+                <div class="text-xs font-bold text-[#1B3022]">สถานะรับงานพรีออเดอร์ (Pre-order)</div>
+                <div class="text-[11px] text-[#6B7A70] mt-0.5">กดปิดเมื่อต้องการเคลียร์คิวเดิม หรือเปิดรับรอบใหม่</div>
+              </div>
+              <button onclick="togglePreorderStatus()" id="admin-preorder-btn" class="w-full py-2 rounded-xl text-xs font-bold transition"></button>
             </div>
-            <button onclick="togglePreorderStatus()" id="admin-preorder-btn" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold"></button>
-          </div>
-          <div class="flex items-center justify-between pt-2 border-t border-[#EFE9DE]">
-            <span class="text-xs font-semibold text-[#1F3326]">ตั้งโควตารับคิวสูงสุดต่อรอบ (ใบ):</span>
-            <input type="number" id="quota-input" value="5" min="1" max="100" onchange="updateQuota(this.value)" class="w-20 px-2.5 py-1 rounded-lg border border-[#D5CEC2] text-xs font-bold text-center" />
+
+            <div class="p-3.5 rounded-xl bg-[#FAF7F2] border border-[#E5DEC9] flex flex-col justify-between gap-2.5">
+              <div>
+                <div class="text-xs font-bold text-[#1B3022]">ตั้งโควตารับคิวสูงสุดรอบนี้ (ใบ)</div>
+                <div class="text-[11px] text-[#6B7A70] mt-0.5">เมื่อลูกค้าสั่งครบจำนวน ระบบจะปิดรับพรีให้อัตโนมัติ</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <input type="number" id="quota-input" value="5" min="1" max="200" onchange="updateQuota(this.value)" class="flex-1 px-3 py-1.5 rounded-xl border border-[#D4CBB9] bg-white text-sm font-bold text-center text-[#1B3022]" />
+                <span class="text-xs font-medium text-[#6B7A70]">ใบ / รอบ</span>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- 3. Auto-Queue Table -->
-        <div class="bg-white p-4 rounded-2xl border border-[#E6DFD3]">
-          <div class="flex items-center justify-between mb-3">
-            <h5 class="font-bold text-sm text-[#1F3326]">ตารางจัดลำดับคิวอัตโนมัติ (เรียงตามเวลาสั่งซื้อ)</h5>
-            <span class="text-[11px] text-[#4A6B53] font-medium">ออเดอร์ใหม่ต่อคิวอัตโนมัติ</span>
+        <!-- 3. Auto-Queue Management Table -->
+        <div class="bg-white p-5 rounded-2xl border border-[#E5DEC9] soft-shadow">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h5 class="font-bold text-sm sm:text-base text-[#1B3022]">ตารางจัดคิวอัตโนมัติ (First-Come, First-Served)</h5>
+              <p class="text-[11px] text-[#6B7A70]">ออเดอร์ใหม่จากหน้าร้านจะวิ่งมาต่อท้ายคิวอัตโนมัติ เรียงตามลำดับการสั่งซื้อ</p>
+            </div>
+            <button onclick="exportCSV()" class="px-3.5 py-2 rounded-xl bg-[#E8EFEA] text-[#1B3022] text-xs font-bold hover:bg-[#DCE7DF] transition">
+              ดาวน์โหลดไฟล์ Excel / Sheet (.CSV)
+            </button>
           </div>
           <div id="admin-queue-list" class="space-y-3"></div>
         </div>
 
-        <!-- 4. Ready-to-Ship Stock -->
-        <div class="bg-white p-4 rounded-2xl border border-[#E6DFD3]">
-          <h5 class="font-bold text-sm text-[#1F3326] mb-3">จัดการสถานะสินค้าพร้อมส่ง (Ready-to-Ship)</h5>
-          <div id="admin-stock-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        <!-- 4. Product & Ready-to-Ship Manager -->
+        <div class="bg-white p-5 rounded-2xl border border-[#E5DEC9] soft-shadow">
+          <div class="mb-3">
+            <h5 class="font-bold text-sm sm:text-base text-[#1B3022]">จัดการชื่อแบบชุด & สถานะพร้อมส่ง (เจ้าของร้านแก้เองได้)</h5>
+            <p class="text-[11px] text-[#6B7A70]">พิมพ์แก้ไขชื่อชุด ราคา หรือกดสลับสถานะ "พร้อมส่ง / งานคิวพรี" ได้ทันที</p>
+          </div>
+          <div id="admin-stock-list" class="space-y-2.5"></div>
         </div>
       </div>
     </div>
@@ -264,13 +473,13 @@
     let selectedAddons = new Set();
 
     const frogBases = [
-      { id: 'green', nameTh: 'กบเขียวออริจินัล', nameEn: 'Classic Green Frog', color: '#4A6B53' },
-      { id: 'purple', nameTh: 'กบสีม่วงลิมิเต็ด', nameEn: 'Limited Purple Frog', color: '#7E57C2' },
-      { id: 'homeless', nameTh: 'กบไร้บ้าน (รุ่นซิกเนเจอร์)', nameEn: 'Signature Homeless Frog', color: '#8D6E63' }
+      { id: 'green', nameTh: 'กบเขียวออริจินัล', nameEn: 'Classic Green Frog', color: '#3B6E4C' },
+      { id: 'purple', nameTh: 'กบสีม่วงลิมิเต็ด', nameEn: 'Limited Purple Frog', color: '#7B5EA7' },
+      { id: 'homeless', nameTh: 'กบไร้บ้าน (รุ่นซิกเนเจอร์)', nameEn: 'Signature Homeless Frog', color: '#8C6249' }
     ];
 
-    const outfits = [
-      { id: 'bikini', nameTh: 'ชุดบิกินี่ถักมือ', nameEn: 'Hand-Knit Bikini Set', priceTh: 890, priceUsd: 35, readyStock: true, img: 'IMG_7608.jpeg' },
+    let outfits = [
+      { id: 'bikini', nameTh: 'ชุดบิกินี่ถักมือ', nameEn: 'Hand-Knit Bikini Set', priceTh: 890, priceUsd: 35, readyStock: false, img: 'IMG_7608.jpeg' },
       { id: 'overall', nameTh: 'ชุดเอี๊ยมสายไขว้', nameEn: 'Classic Overalls', priceTh: 990, priceUsd: 39, readyStock: true, img: 'IMG_7609.jpeg' },
       { id: 'morlam', nameTh: 'ชุดกระโปรงหมอลำ', nameEn: 'Mor-Lam Ruffle Skirt', priceTh: 1190, priceUsd: 45, readyStock: false, img: 'IMG_7612.jpeg' },
       { id: 'princess', nameTh: 'ชุดเจ้าหญิงฟรุ้งฟริ้ง', nameEn: 'Princess Gown Set', priceTh: 1290, priceUsd: 49, readyStock: false, img: 'IMG_7614.jpeg' }
@@ -284,16 +493,51 @@
       { id: 'star', nameTh: 'เพิ่มดาววิบวับ', nameEn: 'Sparkle Star Charm', priceTh: 25, priceUsd: 1 }
     ];
 
-    // รายการคิวเรียงตามลำดับ (ออเดอร์ใหม่จะต่อท้ายอัตโนมัติ)
     let orderQueue = [
-      { id: 'FROG-001', customer: 'คุณเอ้ (USA)', item: 'กบเขียวออริจินัล + ชุดเอี๊ยมสายไขว้ (เพิ่มดอกไม้)', type: 'พรีออเดอร์', step: 2, tracking: '' },
-      { id: 'FROG-002', customer: 'คุณพลอย (กทม.)', item: 'กบสีม่วงลิมิเต็ด + ชุดเจ้าหญิง (เพิ่มโบว์หวานๆ)', type: 'พรีออเดอร์', step: 3, tracking: '' },
-      { id: 'FROG-003', customer: 'Sarah M. (USA)', item: 'กบไร้บ้าน + ชุดบิกินี่ถักมือ', type: 'พร้อมส่ง', step: 4, tracking: 'EE19482719TH' }
+      {
+        id: 'FROG-001',
+        customer: 'คุณเอ้ (USA)',
+        phone: '+1 (415) 890-xxxx',
+        address: 'San Francisco, CA, USA',
+        item: 'กบเขียวออริจินัล + ชุดเอี๊ยมสายไขว้ (เพิ่มดอกไม้ตกแต่ง)',
+        note: 'ขอสายสะพายสีน้ำตาลเข้ม 1 เส้น',
+        type: 'พรีออเดอร์',
+        step: 2,
+        tracking: '',
+        createdAt: '10:15 น.'
+      },
+      {
+        id: 'FROG-002',
+        customer: 'คุณพลอย (กทม.)',
+        phone: '089-452-xxxx',
+        address: 'สุขุมวิท 55 เขตวัฒนา กรุงเทพฯ 10110',
+        item: 'กบสีม่วงลิมิเต็ด + ชุดเจ้าหญิงฟรุ้งฟริ้ง (เพิ่มโบว์หวานๆ)',
+        note: 'ขอโบว์สีชมพูพาสเทล',
+        type: 'พรีออเดอร์',
+        step: 3,
+        tracking: '',
+        createdAt: '11:40 น.'
+      },
+      {
+        id: 'FROG-003',
+        customer: 'Sarah M. (USA)',
+        phone: '+1 (212) 643-xxxx',
+        address: 'Brooklyn, NY 11201, USA',
+        item: 'กบไร้บ้าน (รุ่นซิกเนเจอร์) + ชุดบิกินี่ถักมือ',
+        note: 'Standard classic green',
+        type: 'พร้อมส่ง',
+        step: 4,
+        tracking: 'EE19482719TH',
+        createdAt: '14:20 น.'
+      }
     ];
 
     function renderAll() {
-      // เช็กโควตาอัตโนมัติ
-      if (orderQueue.length >= maxQuota) preorderOpen = false;
+      // ระบบตรวจสอบโควตาอัตโนมัติ
+      const activePreorders = orderQueue.filter(q => q.step < 4).length;
+      if (activePreorders >= maxQuota) {
+        preorderOpen = false;
+      }
       renderBanner();
       renderFrogOptions();
       renderOutfitOptions();
@@ -305,24 +549,27 @@
 
     function renderBanner() {
       const banner = document.getElementById('status-banner');
+      const activePreorders = orderQueue.filter(q => q.step < 4).length;
+      const remaining = Math.max(0, maxQuota - activePreorders);
+
       if (preorderOpen) {
-        banner.className = 'bg-[#2D4735] text-white text-center py-2.5 px-4 text-xs sm:text-sm font-medium';
+        banner.className = 'bg-[#1B3022] text-white text-center py-2.5 px-4 text-xs sm:text-sm font-medium tracking-wide';
         banner.innerText = lang === 'th'
-          ? `เปิดรับจองคิวงานพรีออเดอร์รอบนี้ (ว่างอีก ${Math.max(0, maxQuota - orderQueue.length)} คิว) • มีงานพร้อมส่งกดสั่งได้ทันที`
-          : `Pre-order Slots OPEN (${Math.max(0, maxQuota - orderQueue.length)} spots left) • Ready-to-ship available`;
+          ? `เปิดรับจองคิวงานพรีออเดอร์รอบนี้ (ว่างอีก ${remaining} คิว จากโควตา ${maxQuota} ใบ) • สามารถเลือกแบบและสั่งจองด้านล่างได้เลยค่ะ`
+          : `Pre-order Slots OPEN (${remaining} of ${maxQuota} spots remaining) • Customize your frog bag below`;
       } else {
-        banner.className = 'bg-[#7C4A21] text-white text-center py-2.5 px-4 text-xs sm:text-sm font-medium';
+        banner.className = 'bg-[#8C4A27] text-white text-center py-2.5 px-4 text-xs sm:text-sm font-medium tracking-wide';
         banner.innerText = lang === 'th'
-          ? 'ปิดรับงานพรีออเดอร์ชั่วคราว (คิวรอบนี้เต็มแล้ว) • สามารถกดสั่งเฉพาะ "งานพร้อมส่ง" ได้ด้านล่าง'
-          : 'Pre-orders temporarily closed (Quota full) • Ready-to-ship items available below';
+          ? 'ขออนุญาตปิดรับงานพรีออเดอร์ชั่วคราว (คิวรอบนี้เต็มแล้ว) • สามารถกดสั่งเฉพาะรายการ "พร้อมส่ง" ได้ด้านล่างค่ะ'
+          : 'Custom Pre-orders temporarily paused (Quota full) • Ready-to-ship items are still available below';
       }
     }
 
     function renderFrogOptions() {
       document.getElementById('frog-base-options').innerHTML = frogBases.map((f, idx) => `
-        <button onclick="selectFrog(${idx})" class="p-3.5 rounded-xl border text-left transition flex items-center gap-3 ${selectedFrogIndex === idx ? 'border-[#2D4735] bg-[#E8EFEA] font-semibold' : 'border-[#E6DFD3] hover:bg-[#FAF7F2]'}">
-          <span class="w-5 h-5 rounded-full shrink-0 border border-black/10" style="background:${f.color}"></span>
-          <span class="text-xs sm:text-sm text-[#1F3326]">${lang === 'th' ? f.nameTh : f.nameEn}</span>
+        <button onclick="selectFrog(${idx})" class="p-3.5 rounded-2xl border text-left transition flex items-center gap-3 ${selectedFrogIndex === idx ? 'border-[#1B3022] bg-[#E8EFEA] font-semibold shadow-xs' : 'border-[#E5DEC9] hover:bg-[#FAF7F2]'}">
+          <span class="w-5 h-5 rounded-full shrink-0 border border-black/15 shadow-inner" style="background:${f.color}"></span>
+          <span class="text-xs sm:text-sm text-[#1B3022]">${lang === 'th' ? f.nameTh : f.nameEn}</span>
         </button>
       `).join('');
     }
@@ -330,16 +577,16 @@
     function renderOutfitOptions() {
       document.getElementById('outfit-options').innerHTML = outfits.map((o, idx) => {
         const badge = o.readyStock
-          ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#DCFCE7] text-[#166534]">${lang === 'th' ? 'พร้อมส่ง' : 'Ready to Ship'}</span>`
-          : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FEF3C7] text-[#92400E]">${lang === 'th' ? 'งานคิวพรี' : 'Made to Order'}</span>`;
+          ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">${lang === 'th' ? 'พร้อมส่ง' : 'Ready to Ship'}</span>`
+          : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-900">${lang === 'th' ? 'งานคิวพรี' : 'Made to Order'}</span>`;
         const price = lang === 'th' ? `฿${o.priceTh.toLocaleString()}` : `$${o.priceUsd} USD`;
         return `
-          <button onclick="selectOutfit(${idx})" class="p-3 rounded-2xl border text-left transition flex gap-3.5 items-center ${selectedOutfitIndex === idx ? 'border-[#2D4735] bg-[#E8EFEA]' : 'border-[#E6DFD3] hover:bg-[#FAF7F2]'}">
-            <img src="${o.img}" alt="${o.nameEn}" class="w-20 h-20 rounded-xl object-cover shrink-0 border border-[#E6DFD3]" />
+          <button onclick="selectOutfit(${idx})" class="p-3 rounded-2xl border text-left transition flex gap-3.5 items-center ${selectedOutfitIndex === idx ? 'border-[#1B3022] bg-[#E8EFEA] shadow-xs' : 'border-[#E5DEC9] hover:bg-[#FAF7F2]'}">
+            <img src="${o.img}" alt="${o.nameEn}" class="w-20 h-20 rounded-xl object-cover shrink-0 border border-[#D4CBB9]" />
             <div class="flex-1 min-w-0">
-              <div class="mb-1">${badge}</div>
-              <div class="font-semibold text-sm text-[#1F3326] truncate">${lang === 'th' ? o.nameTh : o.nameEn}</div>
-              <div class="text-sm font-bold text-[#2D4735] mt-1">${price}</div>
+              <div class="mb-1.5">${badge}</div>
+              <div class="font-bold text-xs sm:text-sm text-[#1B3022] truncate">${lang === 'th' ? o.nameTh : o.nameEn}</div>
+              <div class="text-sm font-bold text-[#2D4A36] mt-0.5">${price}</div>
             </div>
           </button>
         `;
@@ -351,14 +598,14 @@
         const isChecked = selectedAddons.has(a.id);
         const price = lang === 'th' ? `+${a.priceTh} บาท` : `+$${a.priceUsd}`;
         return `
-          <button onclick="toggleAddon('${a.id}')" class="p-3 rounded-xl border text-left transition flex items-center justify-between ${isChecked ? 'border-[#2D4735] bg-[#E8EFEA]' : 'border-[#E6DFD3] hover:bg-[#FAF7F2]'}">
+          <button onclick="toggleAddon('${a.id}')" class="p-3 rounded-2xl border text-left transition flex items-center justify-between ${isChecked ? 'border-[#1B3022] bg-[#E8EFEA]' : 'border-[#E5DEC9] hover:bg-[#FAF7F2]'}">
             <div class="flex items-center gap-2.5">
-              <span class="w-5 h-5 rounded-md flex items-center justify-center text-xs font-bold ${isChecked ? 'bg-[#2D4735] text-white' : 'border border-gray-300 bg-white'}">
+              <span class="w-5 h-5 rounded-md flex items-center justify-center text-xs font-bold transition ${isChecked ? 'bg-[#1B3022] text-white' : 'border border-[#C5BDB0] bg-white'}">
                 ${isChecked ? '✓' : ''}
               </span>
-              <span class="text-xs sm:text-sm font-medium text-[#1F3326]">${lang === 'th' ? a.nameTh : a.nameEn}</span>
+              <span class="text-xs sm:text-sm font-medium text-[#1B3022]">${lang === 'th' ? a.nameTh : a.nameEn}</span>
             </div>
-            <span class="text-xs font-semibold text-[#2D4735]">${price}</span>
+            <span class="text-xs font-bold text-[#2D4A36]">${price}</span>
           </button>
         `;
       }).join('');
@@ -378,10 +625,10 @@
         if (selectedAddons.has(a.id)) {
           addonTotalTh += a.priceTh;
           addonTotalUsd += a.priceUsd;
-          badges += `<span class="px-2 py-0.5 rounded-md bg-[#FAF7F2] border border-[#D5CEC2] text-[11px] text-[#2D4735]">+ ${lang === 'th' ? a.nameTh : a.nameEn}</span>`;
+          badges += `<span class="px-2 py-0.5 rounded-md bg-white border border-[#D4CBB9] text-[11px] font-medium text-[#1B3022]">+ ${lang === 'th' ? a.nameTh : a.nameEn}</span>`;
         }
       });
-      document.getElementById('summary-addons').innerHTML = badges || `<span class="text-xs text-[#8A968E]">${lang === 'th' ? 'ไม่มีพร็อพตกแต่งเพิ่มเติม' : 'No extra details'}</span>`;
+      document.getElementById('summary-addons').innerHTML = badges || `<span class="text-xs text-[#8A968E]">${lang === 'th' ? 'ไม่ได้เลือกพร็อพตกแต่งเพิ่ม' : 'No extra details selected'}</span>`;
 
       if (lang === 'th') {
         document.getElementById('summary-base-price').innerText = `฿${outfit.priceTh.toLocaleString()}`;
@@ -394,49 +641,73 @@
       }
 
       if (outfit.readyStock) {
-        badge.className = 'px-2.5 py-1 rounded-full text-xs font-semibold bg-[#DCFCE7] text-[#166534]';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800';
         badge.innerText = lang === 'th' ? 'พร้อมส่งทันที' : 'Ready to Ship';
         btn.disabled = false;
-        btn.className = 'mt-4 w-full py-3.5 rounded-xl bg-[#2D4735] text-white font-semibold text-sm hover:bg-[#1F3326] transition';
-        btn.innerText = lang === 'th' ? 'สั่งซื้อสินค้าพร้อมส่ง' : 'Order Ready-to-Ship';
+        btn.className = 'w-full py-4 rounded-2xl bg-[#1B3022] text-white font-semibold text-sm hover:bg-[#2D4A36] transition shadow-md';
+        btn.innerText = lang === 'th' ? 'ยืนยันสั่งซื้อสินค้าพร้อมส่ง' : 'Order Ready-to-Ship Item';
       } else if (preorderOpen) {
-        badge.className = 'px-2.5 py-1 rounded-full text-xs font-semibold bg-[#FEF3C7] text-[#92400E]';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-900';
         badge.innerText = lang === 'th' ? 'เปิดจองคิวรอบนี้' : 'Pre-order Open';
         btn.disabled = false;
-        btn.className = 'mt-4 w-full py-3.5 rounded-xl bg-[#2D4735] text-white font-semibold text-sm hover:bg-[#1F3326] transition';
-        btn.innerText = lang === 'th' ? 'จองคิวงานถัก (ต่อคิวอัตโนมัติ)' : 'Reserve Custom Queue';
+        btn.className = 'w-full py-4 rounded-2xl bg-[#1B3022] text-white font-semibold text-sm hover:bg-[#2D4A36] transition shadow-md';
+        btn.innerText = lang === 'th' ? 'ยืนยันจองคิวงานถัก (ต่อคิวอัตโนมัติ)' : 'Confirm Custom Pre-order';
       } else {
-        badge.className = 'px-2.5 py-1 rounded-full text-xs font-semibold bg-gray-200 text-gray-700';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-gray-200 text-gray-700';
         badge.innerText = lang === 'th' ? 'ปิดรับคิวชั่วคราว' : 'Pre-order Closed';
         btn.disabled = true;
-        btn.className = 'mt-4 w-full py-3.5 rounded-xl bg-gray-300 text-gray-500 font-semibold text-sm cursor-not-allowed';
+        btn.className = 'w-full py-4 rounded-2xl bg-gray-300 text-gray-500 font-semibold text-sm cursor-not-allowed';
         btn.innerText = lang === 'th' ? 'คิวพรีเต็มแล้ว (เลือกชุดพร้อมส่งได้)' : 'Queue Full (Choose Ready-to-Ship)';
       }
     }
 
-    // กดสั่งซื้อแล้วต่อคิวเข้าหลังบ้านอัตโนมัติ
     function submitDemoOrder() {
+      const custName = document.getElementById('cust-name').value.trim();
+      const custPhone = document.getElementById('cust-phone').value.trim();
+      const custAddress = document.getElementById('cust-address').value.trim();
+      const customNote = document.getElementById('custom-note-input').value.trim() || '-';
+
+      if (!custName || !custPhone || !custAddress) {
+        alert(lang === 'th'
+          ? 'กรุณากรอก ชื่อ-นามสกุล, เบอร์โทรศัพท์ และที่อยู่จัดส่ง ให้ครบถ้วนก่อนยืนยันออเดอร์ค่ะ'
+          : 'Please fill in your Name, Phone, and Shipping Address before confirming.');
+        return;
+      }
+
       const frog = frogBases[selectedFrogIndex];
       const outfit = outfits[selectedOutfitIndex];
-      const custName = document.getElementById('customer-name-input').value.trim() || 'ลูกค้าใหม่ (Demo)';
       const addonList = [];
       addons.forEach(a => { if (selectedAddons.has(a.id)) addonList.push(a.nameTh); });
 
-      const newId = `FROG-00${orderQueue.length + 1}`;
+      const nextNum = String(orderQueue.length + 1).padStart(3, '0');
+      const newId = `FROG-${nextNum}`;
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} น.`;
       const itemSummary = `${frog.nameTh} + ${outfit.nameTh}${addonList.length ? ' (' + addonList.join(', ') + ')' : ''}`;
 
       orderQueue.push({
         id: newId,
         customer: custName,
+        phone: custPhone,
+        address: custAddress,
         item: itemSummary,
+        note: customNote,
         type: outfit.readyStock ? 'พร้อมส่ง' : 'พรีออเดอร์',
         step: 1,
-        tracking: ''
+        tracking: '',
+        createdAt: timeStr
       });
 
       document.getElementById('queue-input').value = newId;
       renderAll();
-      alert(`บันทึกออเดอร์สำเร็จ! รหัสคิวของคุณคือ ${newId} (อยู่ลำดับคิวที่ #${orderQueue.length})\n\nระบบได้ส่งรายการไปต่อคิวในหน้าหลังบ้านให้อัตโนมัติแล้วครับ`);
+
+      alert(
+        `บันทึกออเดอร์และจัดคิวสำเร็จ!\n\n` +
+        `• รหัสออเดอร์: ${newId}\n` +
+        `• ลำดับคิวของคุณ: คิวที่ #${orderQueue.length}\n` +
+        `• ผู้รับ: ${custName}\n\n` +
+        `ระบบได้ส่งรายการไปต่อท้ายคิวในหน้าหลังบ้านให้อัตโนมัติแล้วครับ (ลองกดปุ่มหลังบ้านมุมขวาล่างเพื่อดูคิวใหม่ได้เลย)`
+      );
     }
 
     function checkQueue() {
@@ -445,30 +716,35 @@
       const idx = orderQueue.findIndex(q => q.id === code);
 
       if (idx === -1) {
-        box.innerHTML = `<div class="p-4 rounded-xl bg-red-50 text-red-700 text-xs font-medium text-center">ไม่พบรหัสออเดอร์นี้ กรุณาตรวจสอบอีกครั้ง (ตัวอย่าง: FROG-001)</div>`;
+        box.innerHTML = `<div class="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium text-center">ไม่พบรหัสออเดอร์นี้ กรุณาตรวจสอบตัวสะกดอีกครั้ง (ตัวอย่าง: FROG-001)</div>`;
         return;
       }
 
       const data = orderQueue[idx];
-      const stepsTh = ['1. รับออเดอร์เข้าคิว', '2. กำลังถักชิ้นงาน', '3. เก็บรายละเอียด & ตรวจสอบ', '4. จัดส่งเรียบร้อย'];
-      const stepsEn = ['1. Order Queued', '2. Crafting in Progress', '3. Finishing & QC', '4. Shipped'];
+      const stepsTh = ['1. รับออเดอร์เข้าคิว', '2. กำลังถักชิ้นงาน', '3. เก็บรายละเอียด & QC', '4. จัดส่งเรียบร้อย'];
+      const stepsEn = ['1. Queued', '2. Crocheting', '3. Finishing & QC', '4. Shipped'];
       const steps = lang === 'th' ? stepsTh : stepsEn;
 
       box.innerHTML = `
-        <div class="p-5 rounded-2xl bg-[#FAF7F2] border border-[#E6DFD3]">
-          <div class="flex flex-wrap justify-between items-start gap-2 mb-4">
+        <div class="p-5 sm:p-6 rounded-2xl bg-[#FAF7F2] border border-[#D4CBB9] space-y-4">
+          <div class="flex flex-wrap justify-between items-start gap-2">
             <div>
-              <div class="flex items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-md bg-[#2D4735] text-white text-xs font-bold">คิวลำดับที่ #${idx + 1}</span>
-                <span class="text-xs font-semibold text-[#6B7A70]">รหัส: ${data.id} • ${data.customer}</span>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-lg bg-[#1B3022] text-white text-xs font-bold">คิวลำดับที่ #${idx + 1}</span>
+                <span class="text-xs font-bold text-[#2D4A36]">รหัส: ${data.id}</span>
+                <span class="text-xs text-[#6B7A70]">• ${data.customer} (${data.createdAt})</span>
               </div>
-              <h4 class="font-bold text-sm sm:text-base text-[#1F3326] mt-1.5">${data.item}</h4>
+              <h4 class="font-bold text-sm sm:text-base text-[#1B3022] mt-2">${data.item}</h4>
+              <p class="text-xs text-[#556159] mt-1">รีเควสเพิ่มเติม: <span class="font-medium text-[#1B3022]">${data.note}</span></p>
             </div>
-            ${data.tracking ? `<span class="px-3 py-1 rounded-lg bg-[#DCFCE7] text-[#166534] text-xs font-semibold">เลขพัสดุ: ${data.tracking}</span>` : `<span class="px-3 py-1 rounded-lg bg-white border border-[#D5CEC2] text-xs font-medium text-[#5C6960]">ประเภท: ${data.type}</span>`}
+            ${data.tracking
+              ? `<span class="px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-900 text-xs font-bold border border-emerald-200">เลขพัสดุ: ${data.tracking}</span>`
+              : `<span class="px-3 py-1.5 rounded-xl bg-white border border-[#D4CBB9] text-xs font-semibold text-[#6E4726]">ประเภท: ${data.type}</span>`}
           </div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
             ${steps.map((s, i) => `
-              <div class="p-2.5 rounded-xl text-center text-xs font-medium ${i + 1 <= data.step ? 'bg-[#2D4735] text-white' : 'bg-white text-gray-400 border border-gray-200'}">
+              <div class="p-2.5 rounded-xl text-center text-xs font-semibold transition ${i + 1 <= data.step ? 'bg-[#1B3022] text-white shadow-xs' : 'bg-white text-gray-400 border border-[#E5DEC9]'}">
                 ${s}
               </div>
             `).join('')}
@@ -478,60 +754,94 @@
     }
 
     function renderAdminDashboard() {
-      document.getElementById('kpi-total-queues').innerText = `${orderQueue.length} คิว`;
-      const activeOrder = orderQueue.find(q => q.step < 4) || orderQueue[0];
-      document.getElementById('kpi-current-queue').innerText = activeOrder ? `${activeOrder.id} (${activeOrder.customer})` : 'ไม่มีคิวค้าง';
-      document.getElementById('kpi-quota').innerText = `${orderQueue.length} / ${maxQuota}`;
+      const totalOrders = orderQueue.length;
+      const completedOrders = orderQueue.filter(q => q.step === 4).length;
+      const activeOrders = orderQueue.filter(q => q.step < 4);
+      const currentWork = activeOrders[0];
+
+      document.getElementById('kpi-total-orders').innerText = `${totalOrders} รายการ`;
+      document.getElementById('kpi-current-queue').innerText = currentWork ? `${currentWork.id} (คิว #${orderQueue.indexOf(currentWork) + 1})` : 'เคลียร์ครบทุกคิวแล้ว';
+      document.getElementById('kpi-current-cust').innerText = currentWork ? currentWork.customer : '-';
+      document.getElementById('kpi-quota').innerText = `${activeOrders.length} / ${maxQuota}`;
+      document.getElementById('kpi-completed').innerText = `${completedOrders} ใบ`;
 
       const preBtn = document.getElementById('admin-preorder-btn');
-      preBtn.innerText = preorderOpen ? 'เปิดรับคิวอยู่ (คลิกเพื่อปิด)' : 'ปิดรับคิวชั่วคราว (คลิกเพื่อเปิด)';
-      preBtn.className = preorderOpen ? 'px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#DCFCE7] text-[#166534]' : 'px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#FEE2E2] text-[#991B1B]';
+      preBtn.innerText = preorderOpen ? 'เปิดรับคิวพรีอยู่ (กดเพื่อปิดรับชั่วคราว)' : 'ปิดรับคิวพรีอยู่ (กดเพื่อเปิดรับรอบใหม่)';
+      preBtn.className = preorderOpen
+        ? 'w-full py-2.5 rounded-xl text-xs font-bold bg-emerald-100 text-emerald-900 hover:bg-emerald-200 transition'
+        : 'w-full py-2.5 rounded-xl text-xs font-bold bg-red-100 text-red-900 hover:bg-red-200 transition';
 
-      // ตารางจัดลำดับคิว
+      // ตารางจัดคิวอัตโนมัติ (First-Come, First-Served)
       document.getElementById('admin-queue-list').innerHTML = orderQueue.map((q, idx) => `
-        <div class="p-3.5 rounded-xl border border-[#EFE9DE] bg-[#FAF7F2] space-y-2">
+        <div class="p-4 rounded-2xl border ${q.step === 4 ? 'border-emerald-200 bg-emerald-50/40' : 'border-[#E5DEC9] bg-[#FAF7F2]'} space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded bg-[#1F3326] text-white text-xs font-bold">#${idx + 1}</span>
-              <span class="font-bold text-xs text-[#1F3326]">${q.id}</span>
-              <span class="text-xs text-[#5C6960]">• ${q.customer}</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-[#1B3022] text-white text-xs font-bold">คิว #${idx + 1}</span>
+              <span class="font-bold text-xs sm:text-sm text-[#1B3022]">${q.id}</span>
+              <span class="text-xs font-semibold text-[#2D4A36]">• ${q.customer}</span>
+              <span class="text-[11px] text-[#6B7A70]">(${q.createdAt})</span>
             </div>
-            <span class="px-2 py-0.5 rounded text-[11px] font-semibold ${q.type === 'พร้อมส่ง' ? 'bg-[#DCFCE7] text-[#166534]' : 'bg-[#FEF3C7] text-[#92400E]'}">${q.type}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${q.type === 'พร้อมส่ง' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'}">${q.type}</span>
           </div>
-          <div class="text-xs text-[#262A27] font-medium">${q.item}</div>
-          <div class="flex flex-wrap items-center gap-2 pt-1">
-            <select onchange="changeOrderStep(${idx}, this.value)" class="flex-1 px-2.5 py-1.5 rounded-lg border border-[#D5CEC2] bg-white text-xs">
+
+          <div class="text-xs text-[#232724] font-semibold">รายการ: ${q.item}</div>
+          <div class="text-xs text-[#8C4A27]">รีเควสลูกค้า: ${q.note}</div>
+          <div class="text-[11px] text-[#556159]">โทร: ${q.phone} | ที่อยู่: ${q.address}</div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[#E5DEC9]">
+            <select onchange="changeOrderStep(${idx}, this.value)" class="flex-1 min-w-[180px] px-3 py-2 rounded-xl border border-[#D4CBB9] bg-white text-xs font-medium text-[#1B3022]">
               <option value="1" ${q.step === 1 ? 'selected' : ''}>1. รับออเดอร์เข้าคิว</option>
               <option value="2" ${q.step === 2 ? 'selected' : ''}>2. กำลังถักชิ้นงาน</option>
-              <option value="3" ${q.step === 3 ? 'selected' : ''}>3. เก็บรายละเอียด</option>
+              <option value="3" ${q.step === 3 ? 'selected' : ''}>3. เก็บรายละเอียด & QC</option>
               <option value="4" ${q.step === 4 ? 'selected' : ''}>4. จัดส่งเรียบร้อย</option>
             </select>
-            <input type="text" value="${q.tracking}" placeholder="ใส่เลขพัสดุ..." onchange="updateTracking(${idx}, this.value)" class="w-36 px-2.5 py-1.5 rounded-lg border border-[#D5CEC2] bg-white text-xs" />
+            <input type="text" value="${q.tracking}" placeholder="กรอกเลขพัสดุ (เช่น EE12345TH)" onchange="updateTracking(${idx}, this.value)" class="w-44 px-3 py-2 rounded-xl border border-[#D4CBB9] bg-white text-xs" />
           </div>
         </div>
       `).join('');
 
-      // จัดการสต็อกพร้อมส่ง
+      // จัดการชื่อชุด & สถานะพร้อมส่ง
       document.getElementById('admin-stock-list').innerHTML = outfits.map((o, idx) => `
-        <div class="flex items-center justify-between p-3 rounded-xl border border-[#EFE9DE] bg-[#FAF7F2]">
-          <span class="text-xs font-medium text-[#1F3326] truncate pr-2">${o.nameTh}</span>
-          <button onclick="toggleOutfitStock(${idx})" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold shrink-0 ${o.readyStock ? 'bg-[#DCFCE7] text-[#166534]' : 'bg-gray-200 text-gray-600'}">
-            ${o.readyStock ? 'พร้อมส่ง' : 'งานคิว'}
-          </button>
+        <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 p-3 rounded-xl border border-[#E5DEC9] bg-[#FAF7F2]">
+          <input type="text" value="${o.nameTh}" onchange="renameOutfit(${idx}, this.value)" class="flex-1 px-3 py-1.5 rounded-lg border border-[#D4CBB9] bg-white text-xs font-semibold text-[#1B3022]" />
+          <div class="flex items-center gap-1.5">
+            <input type="number" value="${o.priceTh}" onchange="repriceOutfit(${idx}, this.value)" class="w-20 px-2.5 py-1.5 rounded-lg border border-[#D4CBB9] bg-white text-xs font-bold text-center text-[#1B3022]" />
+            <span class="text-xs text-[#6B7A70]">฿</span>
+            <button onclick="toggleOutfitStock(${idx})" class="px-3 py-1.5 rounded-lg text-xs font-bold shrink-0 transition ${o.readyStock ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-900'}">
+              ${o.readyStock ? 'พร้อมส่ง' : 'งานคิวพรี'}
+            </button>
+          </div>
         </div>
       `).join('');
+    }
+
+    function exportCSV() {
+      const headers = ['ลำดับคิว', 'รหัสออเดอร์', 'เวลาสั่ง', 'ชื่อลูกค้า', 'เบอร์โทร', 'ที่อยู่จัดส่ง', 'รายการสินค้า', 'รีเควสพิเศษ', 'ประเภท', 'เลขพัสดุ'];
+      const rows = [headers];
+      orderQueue.forEach((q, i) => {
+        rows.push([i + 1, q.id, q.createdAt, q.customer, q.phone, q.address, q.item, q.note, q.type, q.tracking]);
+      });
+      const csvContent = "data:text/csv;charset=utf-8,\uFEFF" + rows.map(e => e.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const link = document.createElement("a");
+      link.setAttribute("href", encodeURI(csvContent));
+      link.setAttribute("download", "thak_mae_chanda_queue.csv");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
     }
 
     function selectFrog(idx) { selectedFrogIndex = idx; renderFrogOptions(); renderSummary(); }
     function selectOutfit(idx) { selectedOutfitIndex = idx; renderOutfitOptions(); renderSummary(); }
-    function toggleAddon(id) {
-      if (selectedAddons.has(id)) selectedAddons.delete(id);
-      else selectedAddons.add(id);
-      renderAddonOptions();
-      renderSummary();
-    }
+    function toggleAddon(id) { selectedAddons.has(id) ? selectedAddons.delete(id) : selectedAddons.add(id); renderAddonOptions(); renderSummary(); }
     function togglePreorderStatus() { preorderOpen = !preorderOpen; renderAll(); }
-    function updateQuota(val) { maxQuota = Math.max(1, parseInt(val) || 5); preorderOpen = orderQueue.length < maxQuota; renderAll(); }
+    function updateQuota(val) {
+      maxQuota = Math.max(1, parseInt(val) || 5);
+      const activePreorders = orderQueue.filter(q => q.step < 4).length;
+      preorderOpen = activePreorders < maxQuota;
+      renderAll();
+    }
+    function renameOutfit(idx, val) { if (val.trim()) outfits[idx].nameTh = val.trim(); renderAll(); }
+    function repriceOutfit(idx, val) { const p = parseInt(val); if (p > 0) outfits[idx].priceTh = p; renderAll(); }
     function toggleOutfitStock(idx) { outfits[idx].readyStock = !outfits[idx].readyStock; renderAll(); }
     function changeOrderStep(idx, val) { orderQueue[idx].step = parseInt(val); renderAll(); }
     function updateTracking(idx, val) { orderQueue[idx].tracking = val.trim(); if (val.trim()) orderQueue[idx].step = 4; renderAll(); }
